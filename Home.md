@@ -22,13 +22,11 @@ mw.loader.load('localhost:80/local.js');
 Create the file `local.js` in the twinkle directory, and add it to the `.git/info/exclude` file. This way, every time you want to test a new file, you can just edit your `local.js` locally, rather than editing common.js on the wiki. Content of local.js ought to be along the lines of:
 
 ```javascript
-$(document).ready(function() {
-    setTimeout(function() {    // wait for Twinkle to load, to avoid ugly Twinkle undefined or Morebits undefined errors.
-        mw.loader.load('localhost:80/morebits.js');   // if your changes includes changes to morebits
-        mw.loader.getScript('localhost:80/modules/twinklewarn.js').then(function() {
-            Twinkle.warn();  // Module initialisation function, see below for details
-        });
-    }, 500);
+$.when(mw.loader.using('ext.gadget.Twinkle'), $.ready).then(function() {
+    mw.loader.load('localhost:80/morebits.js');   // if your changes includes changes to morebits
+    mw.loader.getScript('localhost:80/modules/twinklewarn.js').then(function() {
+        Twinkle.warn();  // Module initialisation function, see below for details
+    });
 });
 ```
 
