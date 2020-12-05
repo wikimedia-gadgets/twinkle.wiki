@@ -36,27 +36,27 @@ The latest development source is available at [GitHub](https://github.com/azatot
     * [.quickForm](#Morebits.quickForm)
         * [new quickForm(event, [eventType])](#new_Morebits.quickForm_new)
         * _instance_
-            * [.render()](#Morebits.quickForm+render) ‚áí <code>HTMLElement</code>
-            * [.append(data)](#Morebits.quickForm+append) ‚áí [<code>element</code>](#Morebits.quickForm.element)
+            * [.render()](#Morebits.quickForm+render) ⇒ <code>HTMLElement</code>
+            * [.append(data)](#Morebits.quickForm+append) ⇒ [<code>element</code>](#Morebits.quickForm.element)
         * _static_
             * [.element](#Morebits.quickForm.element)
                 * [new Morebits.quickForm.element(data)](#new_Morebits.quickForm.element_new)
                 * _instance_
-                    * [.append(data)](#Morebits.quickForm.element+append) ‚áí [<code>element</code>](#Morebits.quickForm.element)
-                    * [.render()](#Morebits.quickForm.element+render) ‚áí <code>HTMLElement</code>
+                    * [.append(data)](#Morebits.quickForm.element+append) ⇒ [<code>element</code>](#Morebits.quickForm.element)
+                    * [.render()](#Morebits.quickForm.element+render) ⇒ <code>HTMLElement</code>
                     * [.compute()](#Morebits.quickForm.element+compute)
                 * _static_
                     * [.id](#Morebits.quickForm.element.id) : <code>number</code>
                     * [.generateTooltip(node, data)](#Morebits.quickForm.element.generateTooltip)
-            * [.getInputData(form)](#Morebits.quickForm.getInputData) ‚áí <code>object</code>
-            * [.getElements(form, fieldName)](#Morebits.quickForm.getElements) ‚áí <code>Array.&lt;HTMLElement&gt;</code>
-            * [.getCheckboxOrRadio(elementArray, value)](#Morebits.quickForm.getCheckboxOrRadio) ‚áí <code>HTMLInputElement</code>
-            * [.getElementContainer(element)](#Morebits.quickForm.getElementContainer) ‚áí <code>HTMLElement</code>
-            * [.getElementLabelObject(element)](#Morebits.quickForm.getElementLabelObject) ‚áí <code>HTMLElement</code>
-            * [.getElementLabel(element)](#Morebits.quickForm.getElementLabel) ‚áí <code>string</code>
-            * [.setElementLabel(element, labelText)](#Morebits.quickForm.setElementLabel) ‚áí <code>boolean</code>
-            * [.overrideElementLabel(element, temporaryLabelText)](#Morebits.quickForm.overrideElementLabel) ‚áí <code>boolean</code>
-            * [.resetElementLabel(element)](#Morebits.quickForm.resetElementLabel) ‚áí <code>boolean</code>
+            * [.getInputData(form)](#Morebits.quickForm.getInputData) ⇒ <code>object</code>
+            * [.getElements(form, fieldName)](#Morebits.quickForm.getElements) ⇒ <code>Array.&lt;HTMLElement&gt;</code>
+            * [.getCheckboxOrRadio(elementArray, value)](#Morebits.quickForm.getCheckboxOrRadio) ⇒ <code>HTMLInputElement</code>
+            * [.getElementContainer(element)](#Morebits.quickForm.getElementContainer) ⇒ <code>HTMLElement</code>
+            * [.getElementLabelObject(element)](#Morebits.quickForm.getElementLabelObject) ⇒ <code>HTMLElement</code>
+            * [.getElementLabel(element)](#Morebits.quickForm.getElementLabel) ⇒ <code>string</code>
+            * [.setElementLabel(element, labelText)](#Morebits.quickForm.setElementLabel) ⇒ <code>boolean</code>
+            * [.overrideElementLabel(element, temporaryLabelText)](#Morebits.quickForm.overrideElementLabel) ⇒ <code>boolean</code>
+            * [.resetElementLabel(element)](#Morebits.quickForm.resetElementLabel) ⇒ <code>boolean</code>
             * [.setElementVisibility(element, [visibility])](#Morebits.quickForm.setElementVisibility)
             * [.setElementTooltipVisibility(element, [visibility])](#Morebits.quickForm.setElementTooltipVisibility)
     * [.unbinder](#Morebits.unbinder)
@@ -64,28 +64,28 @@ The latest development source is available at [GitHub](https://github.com/azatot
         * _instance_
             * [.content](#Morebits.unbinder+content)
             * [.unbind(prefix, postfix)](#Morebits.unbinder+unbind)
-            * [.rebind()](#Morebits.unbinder+rebind) ‚áí <code>string</code>
+            * [.rebind()](#Morebits.unbinder+rebind) ⇒ <code>string</code>
         * _static_
             * [.getCallback()](#Morebits.unbinder.getCallback)
     * [.date](#Morebits.date)
         * [new Morebits.date()](#new_Morebits.date_new)
-        * [.isValid()](#Morebits.date+isValid) ‚áí <code>boolean</code>
-        * [.isBefore(date)](#Morebits.date+isBefore) ‚áí <code>boolean</code>
-        * [.isAfter(date)](#Morebits.date+isAfter) ‚áí <code>boolean</code>
-        * [.getUTCMonthName()](#Morebits.date+getUTCMonthName) ‚áí <code>string</code>
-        * [.getUTCMonthNameAbbrev()](#Morebits.date+getUTCMonthNameAbbrev) ‚áí <code>string</code>
-        * [.getMonthName()](#Morebits.date+getMonthName) ‚áí <code>string</code>
-        * [.getMonthNameAbbrev()](#Morebits.date+getMonthNameAbbrev) ‚áí <code>string</code>
-        * [.getUTCDayName()](#Morebits.date+getUTCDayName) ‚áí <code>string</code>
-        * [.getUTCDayNameAbbrev()](#Morebits.date+getUTCDayNameAbbrev) ‚áí <code>string</code>
-        * [.getDayName()](#Morebits.date+getDayName) ‚áí <code>string</code>
-        * [.getDayNameAbbrev()](#Morebits.date+getDayNameAbbrev) ‚áí <code>string</code>
-        * [.add(number, unit)](#Morebits.date+add) ‚áí [<code>date</code>](#Morebits.date)
-        * [.subtract(number, unit)](#Morebits.date+subtract) ‚áí [<code>date</code>](#Morebits.date)
-        * [.format(formatstr, [zone])](#Morebits.date+format) ‚áí <code>string</code>
-        * [.calendar([zone])](#Morebits.date+calendar) ‚áí <code>string</code>
-        * [.monthHeaderRegex()](#Morebits.date+monthHeaderRegex) ‚áí <code>RegExp</code>
-        * [.monthHeader([level])](#Morebits.date+monthHeader) ‚áí <code>string</code>
+        * [.isValid()](#Morebits.date+isValid) ⇒ <code>boolean</code>
+        * [.isBefore(date)](#Morebits.date+isBefore) ⇒ <code>boolean</code>
+        * [.isAfter(date)](#Morebits.date+isAfter) ⇒ <code>boolean</code>
+        * [.getUTCMonthName()](#Morebits.date+getUTCMonthName) ⇒ <code>string</code>
+        * [.getUTCMonthNameAbbrev()](#Morebits.date+getUTCMonthNameAbbrev) ⇒ <code>string</code>
+        * [.getMonthName()](#Morebits.date+getMonthName) ⇒ <code>string</code>
+        * [.getMonthNameAbbrev()](#Morebits.date+getMonthNameAbbrev) ⇒ <code>string</code>
+        * [.getUTCDayName()](#Morebits.date+getUTCDayName) ⇒ <code>string</code>
+        * [.getUTCDayNameAbbrev()](#Morebits.date+getUTCDayNameAbbrev) ⇒ <code>string</code>
+        * [.getDayName()](#Morebits.date+getDayName) ⇒ <code>string</code>
+        * [.getDayNameAbbrev()](#Morebits.date+getDayNameAbbrev) ⇒ <code>string</code>
+        * [.add(number, unit)](#Morebits.date+add) ⇒ [<code>date</code>](#Morebits.date)
+        * [.subtract(number, unit)](#Morebits.date+subtract) ⇒ [<code>date</code>](#Morebits.date)
+        * [.format(formatstr, [zone])](#Morebits.date+format) ⇒ <code>string</code>
+        * [.calendar([zone])](#Morebits.date+calendar) ⇒ <code>string</code>
+        * [.monthHeaderRegex()](#Morebits.date+monthHeaderRegex) ⇒ <code>RegExp</code>
+        * [.monthHeader([level])](#Morebits.date+monthHeader) ⇒ <code>string</code>
     * [.userspaceLogger](#Morebits.userspaceLogger)
         * [new Morebits.userspaceLogger(logPageName)](#new_Morebits.userspaceLogger_new)
         * [.initialText](#Morebits.userspaceLogger+initialText) : <code>string</code>
@@ -96,7 +96,7 @@ The latest development source is available at [GitHub](https://github.com/azatot
         * _instance_
             * [.link()](#Morebits.status+link)
             * [.unlink()](#Morebits.status+unlink)
-            * [.codify(obj)](#Morebits.status+codify) ‚áí <code>DocumentFragment</code>
+            * [.codify(obj)](#Morebits.status+codify) ⇒ <code>DocumentFragment</code>
             * [.update(status, type)](#Morebits.status+update)
             * [.generate()](#Morebits.status+generate)
             * [.render()](#Morebits.status+render)
@@ -114,38 +114,38 @@ The latest development source is available at [GitHub](https://github.com/azatot
     * [.taskManager](#Morebits.taskManager)
         * [new Morebits.taskManager()](#new_Morebits.taskManager_new)
         * [.add(func, deps)](#Morebits.taskManager+add)
-        * [.execute()](#Morebits.taskManager+execute) ‚áí <code>promise</code>
+        * [.execute()](#Morebits.taskManager+execute) ⇒ <code>promise</code>
     * [.simpleWindow](#Morebits.simpleWindow)
         * [new Morebits.simpleWindow(width, height)](#new_Morebits.simpleWindow_new)
         * _instance_
-            * [.focus()](#Morebits.simpleWindow+focus) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-            * [.close([event])](#Morebits.simpleWindow+close) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-            * [.display()](#Morebits.simpleWindow+display) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-            * [.setTitle(title)](#Morebits.simpleWindow+setTitle) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-            * [.setScriptName(name)](#Morebits.simpleWindow+setScriptName) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-            * [.setWidth(width)](#Morebits.simpleWindow+setWidth) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-            * [.setHeight(height)](#Morebits.simpleWindow+setHeight) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-            * [.setContent(content)](#Morebits.simpleWindow+setContent) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-            * [.addContent(content)](#Morebits.simpleWindow+addContent) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-            * [.purgeContent()](#Morebits.simpleWindow+purgeContent) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-            * [.addFooterLink(text, wikiPage, [prep])](#Morebits.simpleWindow+addFooterLink) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-            * [.setModality([modal])](#Morebits.simpleWindow+setModality) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
+            * [.focus()](#Morebits.simpleWindow+focus) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+            * [.close([event])](#Morebits.simpleWindow+close) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+            * [.display()](#Morebits.simpleWindow+display) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+            * [.setTitle(title)](#Morebits.simpleWindow+setTitle) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+            * [.setScriptName(name)](#Morebits.simpleWindow+setScriptName) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+            * [.setWidth(width)](#Morebits.simpleWindow+setWidth) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+            * [.setHeight(height)](#Morebits.simpleWindow+setHeight) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+            * [.setContent(content)](#Morebits.simpleWindow+setContent) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+            * [.addContent(content)](#Morebits.simpleWindow+addContent) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+            * [.purgeContent()](#Morebits.simpleWindow+purgeContent) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+            * [.addFooterLink(text, wikiPage, [prep])](#Morebits.simpleWindow+addFooterLink) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+            * [.setModality([modal])](#Morebits.simpleWindow+setModality) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
         * _static_
             * [.setButtonsEnabled(enabled)](#Morebits.simpleWindow.setButtonsEnabled)
     * [.pageNameNorm](#Morebits.pageNameNorm) : <code>string</code>
     * [.string](#Morebits.string) : <code>object</code>
-        * [.toUpperCaseFirstChar(str)](#Morebits.string.toUpperCaseFirstChar) ‚áí <code>string</code>
-        * [.toLowerCaseFirstChar(str)](#Morebits.string.toLowerCaseFirstChar) ‚áí <code>string</code>
-        * [.splitWeightedByKeys(str, start, end, [skiplist])](#Morebits.string.splitWeightedByKeys) ‚áí <code>Array.&lt;string&gt;</code>
-        * [.formatReasonText(str)](#Morebits.string.formatReasonText) ‚áí <code>string</code>
-        * [.formatReasonForLog(str)](#Morebits.string.formatReasonForLog) ‚áí <code>string</code>
-        * [.safeReplace(string, pattern, replacement)](#Morebits.string.safeReplace) ‚áí <code>string</code>
-        * [.isInfinity(expiry)](#Morebits.string.isInfinity) ‚áí <code>boolean</code>
-        * [.escapeRegExp(text)](#Morebits.string.escapeRegExp) ‚áí <code>string</code>
+        * [.toUpperCaseFirstChar(str)](#Morebits.string.toUpperCaseFirstChar) ⇒ <code>string</code>
+        * [.toLowerCaseFirstChar(str)](#Morebits.string.toLowerCaseFirstChar) ⇒ <code>string</code>
+        * [.splitWeightedByKeys(str, start, end, [skiplist])](#Morebits.string.splitWeightedByKeys) ⇒ <code>Array.&lt;string&gt;</code>
+        * [.formatReasonText(str)](#Morebits.string.formatReasonText) ⇒ <code>string</code>
+        * [.formatReasonForLog(str)](#Morebits.string.formatReasonForLog) ⇒ <code>string</code>
+        * [.safeReplace(string, pattern, replacement)](#Morebits.string.safeReplace) ⇒ <code>string</code>
+        * [.isInfinity(expiry)](#Morebits.string.isInfinity) ⇒ <code>boolean</code>
+        * [.escapeRegExp(text)](#Morebits.string.escapeRegExp) ⇒ <code>string</code>
     * [.array](#Morebits.array) : <code>object</code>
-        * [.uniq(arr)](#Morebits.array.uniq) ‚áí <code>Array</code>
-        * [.dups(arr)](#Morebits.array.dups) ‚áí <code>Array</code>
-        * [.chunk(arr, size)](#Morebits.array.chunk) ‚áí <code>Array.&lt;Array&gt;</code>
+        * [.uniq(arr)](#Morebits.array.uniq) ⇒ <code>Array</code>
+        * [.dups(arr)](#Morebits.array.dups) ⇒ <code>Array</code>
+        * [.chunk(arr, size)](#Morebits.array.chunk) ⇒ <code>Array.&lt;Array&gt;</code>
     * [.select2](#Morebits.select2) : <code>object</code>
         * [.highlightSearchMatches()](#Morebits.select2.highlightSearchMatches)
         * [.queryInterceptor()](#Morebits.select2.queryInterceptor)
@@ -156,12 +156,12 @@ The latest development source is available at [GitHub](https://github.com/azatot
             * _instance_
                 * [.setParent(parent)](#Morebits.wiki.api+setParent)
                 * [.setStatusElement(statusElement)](#Morebits.wiki.api+setStatusElement)
-                * [.post(callerAjaxParameters)](#Morebits.wiki.api+post) ‚áí <code>promise</code>
+                * [.post(callerAjaxParameters)](#Morebits.wiki.api+post) ⇒ <code>promise</code>
             * _static_
                 * [.morebitsWikiApiUserAgent](#Morebits.wiki.api.morebitsWikiApiUserAgent) : <code>string</code>
                 * [.morebitsWikiChangeTag](#Morebits.wiki.api.morebitsWikiChangeTag) : <code>string</code>
                 * [.setApiUserAgent([ua])](#Morebits.wiki.api.setApiUserAgent)
-                * [.getToken()](#Morebits.wiki.api.getToken) ‚áí <code>string</code>
+                * [.getToken()](#Morebits.wiki.api.getToken) ⇒ <code>string</code>
         * [.page](#Morebits.wiki.page)
             * [new Morebits.wiki.page(pageName, [currentAction])](#new_Morebits.wiki.page_new)
             * _instance_
@@ -170,8 +170,8 @@ The latest development source is available at [GitHub](https://github.com/azatot
                 * [.append([onSuccess], [onFailure])](#Morebits.wiki.page+append)
                 * [.prepend([onSuccess], [onFailure])](#Morebits.wiki.page+prepend)
                 * [.newSection([onSuccess], [onFailure])](#Morebits.wiki.page+newSection)
-                * [.getPageName()](#Morebits.wiki.page+getPageName) ‚áí <code>string</code>
-                * [.getPageText()](#Morebits.wiki.page+getPageText) ‚áí <code>string</code>
+                * [.getPageName()](#Morebits.wiki.page+getPageName) ⇒ <code>string</code>
+                * [.getPageText()](#Morebits.wiki.page+getPageText) ⇒ <code>string</code>
                 * [.setPageText(pageText)](#Morebits.wiki.page+setPageText)
                 * [.setAppendText(appendText)](#Morebits.wiki.page+setAppendText)
                 * [.setPrependText(prependText)](#Morebits.wiki.page+setPrependText)
@@ -186,7 +186,8 @@ The latest development source is available at [GitHub](https://github.com/azatot
                 * [.setMaxConflictRetries(maxConflictRetries)](#Morebits.wiki.page+setMaxConflictRetries)
                 * [.setMaxRetries(maxRetries)](#Morebits.wiki.page+setMaxRetries)
                 * [.setWatchlist([watchlistOption])](#Morebits.wiki.page+setWatchlist)
-                * [.setWatchlistFromPreferences([watchlistOption])](#Morebits.wiki.page+setWatchlistFromPreferences)
+                * [.setWatchlistExpiry(watchlistExpiry)](#Morebits.wiki.page+setWatchlistExpiry)
+                * <del>[.setWatchlistFromPreferences([watchlistOption])](#Morebits.wiki.page+setWatchlistFromPreferences)</del>
                 * [.setFollowRedirect([followRedirect], [followCrossNsRedirect])](#Morebits.wiki.page+setFollowRedirect)
                 * [.setLookupNonRedirectCreator(flag)](#Morebits.wiki.page+setLookupNonRedirectCreator)
                 * [.setMoveDestination(destination)](#Morebits.wiki.page+setMoveDestination)
@@ -194,19 +195,20 @@ The latest development source is available at [GitHub](https://github.com/azatot
                 * [.setMoveSubpages(flag)](#Morebits.wiki.page+setMoveSubpages)
                 * [.setMoveSuppressRedirect(flag)](#Morebits.wiki.page+setMoveSuppressRedirect)
                 * [.setEditProtection(level, [expiry])](#Morebits.wiki.page+setEditProtection)
-                * [.getCurrentID()](#Morebits.wiki.page+getCurrentID) ‚áí <code>string</code>
-                * [.getRevisionUser()](#Morebits.wiki.page+getRevisionUser) ‚áí <code>string</code>
-                * [.getLastEditTime()](#Morebits.wiki.page+getLastEditTime) ‚áí <code>string</code>
+                * [.getCurrentID()](#Morebits.wiki.page+getCurrentID) ⇒ <code>string</code>
+                * [.getRevisionUser()](#Morebits.wiki.page+getRevisionUser) ⇒ <code>string</code>
+                * [.getLastEditTime()](#Morebits.wiki.page+getLastEditTime) ⇒ <code>string</code>
                 * [.setCallbackParameters(callbackParameters)](#Morebits.wiki.page+setCallbackParameters)
-                * [.getCallbackParameters()](#Morebits.wiki.page+getCallbackParameters) ‚áí <code>object</code>
-                * [.getStatusElement()](#Morebits.wiki.page+getStatusElement) ‚áí [<code>status</code>](#Morebits.status)
+                * [.getCallbackParameters()](#Morebits.wiki.page+getCallbackParameters) ⇒ <code>object</code>
+                * [.getStatusElement()](#Morebits.wiki.page+getStatusElement) ⇒ [<code>status</code>](#Morebits.status)
                 * [.setFlaggedRevs(level, [expiry])](#Morebits.wiki.page+setFlaggedRevs)
-                * [.exists()](#Morebits.wiki.page+exists) ‚áí <code>boolean</code>
-                * [.getPageID()](#Morebits.wiki.page+getPageID) ‚áí <code>string</code>
-                * [.getLoadTime()](#Morebits.wiki.page+getLoadTime) ‚áí <code>string</code>
-                * [.getCreator()](#Morebits.wiki.page+getCreator) ‚áí <code>string</code>
-                * [.getCreationTimestamp()](#Morebits.wiki.page+getCreationTimestamp) ‚áí <code>string</code>
-                * [.canEdit()](#Morebits.wiki.page+canEdit) ‚áí <code>boolean</code>
+                * [.exists()](#Morebits.wiki.page+exists) ⇒ <code>boolean</code>
+                * [.getPageID()](#Morebits.wiki.page+getPageID) ⇒ <code>string</code>
+                * [.getContentModel()](#Morebits.wiki.page+getContentModel) ⇒ <code>string</code>
+                * [.getLoadTime()](#Morebits.wiki.page+getLoadTime) ⇒ <code>string</code>
+                * [.getCreator()](#Morebits.wiki.page+getCreator) ⇒ <code>string</code>
+                * [.getCreationTimestamp()](#Morebits.wiki.page+getCreationTimestamp) ⇒ <code>string</code>
+                * [.canEdit()](#Morebits.wiki.page+canEdit) ⇒ <code>boolean</code>
                 * [.lookupCreation(onSuccess)](#Morebits.wiki.page+lookupCreation)
                 * [.revert([onSuccess], [onFailure])](#Morebits.wiki.page+revert)
                 * [.move([onSuccess], [onFailure])](#Morebits.wiki.page+move)
@@ -217,17 +219,17 @@ The latest development source is available at [GitHub](https://github.com/azatot
                 * [.protect([onSuccess], [onFailure])](#Morebits.wiki.page+protect)
                 * [.stabilize([onSuccess], [onFailure])](#Morebits.wiki.page+stabilize)
             * _inner_
-                * [~fnCanUseMwUserToken([action])](#Morebits.wiki.page..fnCanUseMwUserToken) ‚áí <code>boolean</code>
-                * [~fnNeedTokenInfoQuery(action)](#Morebits.wiki.page..fnNeedTokenInfoQuery) ‚áí <code>object</code>
-                * [~fnPreflightChecks(action, onFailure)](#Morebits.wiki.page..fnPreflightChecks) ‚áí <code>boolean</code>
-                * [~fnProcessChecks(action, onFailure, xml)](#Morebits.wiki.page..fnProcessChecks) ‚áí <code>boolean</code>
+                * [~fnCanUseMwUserToken([action])](#Morebits.wiki.page..fnCanUseMwUserToken) ⇒ <code>boolean</code>
+                * [~fnNeedTokenInfoQuery(action)](#Morebits.wiki.page..fnNeedTokenInfoQuery) ⇒ <code>object</code>
+                * [~fnPreflightChecks(action, onFailure)](#Morebits.wiki.page..fnPreflightChecks) ⇒ <code>boolean</code>
+                * [~fnProcessChecks(action, onFailure, xml)](#Morebits.wiki.page..fnProcessChecks) ⇒ <code>boolean</code>
         * [.preview](#Morebits.wiki.preview)
             * [new Morebits.wiki.preview(previewbox)](#new_Morebits.wiki.preview_new)
             * [.beginRender(wikitext, [pageTitle], [sectionTitle])](#Morebits.wiki.preview+beginRender)
             * [.closePreview()](#Morebits.wiki.preview+closePreview)
         * [.numberOfActionsLeft](#Morebits.wiki.numberOfActionsLeft) : <code>number</code>
         * [.nbrOfCheckpointsLeft](#Morebits.wiki.nbrOfCheckpointsLeft) : <code>number</code>
-        * <del>[.isPageRedirect()](#Morebits.wiki.isPageRedirect) ‚áí <code>boolean</code></del>
+        * <del>[.isPageRedirect()](#Morebits.wiki.isPageRedirect) ⇒ <code>boolean</code></del>
         * [.actionCompleted()](#Morebits.wiki.actionCompleted)
             * [.timeOut](#Morebits.wiki.actionCompleted.timeOut)
             * [.redirect](#Morebits.wiki.actionCompleted.redirect)
@@ -238,19 +240,19 @@ The latest development source is available at [GitHub](https://github.com/azatot
     * [.wikitext](#Morebits.wikitext) : <code>object</code>
         * [.page](#Morebits.wikitext.page)
             * [new Morebits.wikitext.page(text)](#new_Morebits.wikitext.page_new)
-            * [.removeLink(link_target)](#Morebits.wikitext.page+removeLink) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-            * [.commentOutImage(image, reason)](#Morebits.wikitext.page+commentOutImage) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-            * [.addToImageComment(image, data)](#Morebits.wikitext.page+addToImageComment) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-            * [.removeTemplate(template)](#Morebits.wikitext.page+removeTemplate) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-            * [.insertAfterTemplates(tag, regex, [flags], preRegex)](#Morebits.wikitext.page+insertAfterTemplates) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-            * [.getText()](#Morebits.wikitext.page+getText) ‚áí <code>string</code>
-        * [.parseTemplate(text, [start])](#Morebits.wikitext.parseTemplate) ‚áí <code>object</code>
+            * [.removeLink(link_target)](#Morebits.wikitext.page+removeLink) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+            * [.commentOutImage(image, reason)](#Morebits.wikitext.page+commentOutImage) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+            * [.addToImageComment(image, data)](#Morebits.wikitext.page+addToImageComment) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+            * [.removeTemplate(template)](#Morebits.wikitext.page+removeTemplate) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+            * [.insertAfterTemplates(tag, regex, [flags], preRegex)](#Morebits.wikitext.page+insertAfterTemplates) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+            * [.getText()](#Morebits.wikitext.page+getText) ⇒ <code>string</code>
+        * [.parseTemplate(text, [start])](#Morebits.wikitext.parseTemplate) ⇒ <code>object</code>
     * [.userIsSysop](#Morebits.userIsSysop) : <code>boolean</code>
-    * [.userIsInGroup(group)](#Morebits.userIsInGroup) ‚áí <code>boolean</code>
-    * [.sanitizeIPv6(address)](#Morebits.sanitizeIPv6) ‚áí <code>string</code>
-    * [.isPageRedirect()](#Morebits.isPageRedirect) ‚áí <code>boolean</code>
-    * [.pageNameRegex(pageName)](#Morebits.pageNameRegex) ‚áí <code>string</code>
-    * [.htmlNode(type, content, [color])](#Morebits.htmlNode) ‚áí <code>HTMLElement</code>
+    * [.userIsInGroup(group)](#Morebits.userIsInGroup) ⇒ <code>boolean</code>
+    * [.sanitizeIPv6(address)](#Morebits.sanitizeIPv6) ⇒ <code>string</code>
+    * [.isPageRedirect()](#Morebits.isPageRedirect) ⇒ <code>boolean</code>
+    * [.pageNameRegex(pageName)](#Morebits.pageNameRegex) ⇒ <code>string</code>
+    * [.htmlNode(type, content, [color])](#Morebits.htmlNode) ⇒ <code>HTMLElement</code>
     * [.checkboxShiftClickSupport(jQuerySelector, jQueryContext)](#Morebits.checkboxShiftClickSupport)
 
 <a name="Morebits.quickForm"></a>
@@ -261,27 +263,27 @@ The latest development source is available at [GitHub](https://github.com/azatot
 * [.quickForm](#Morebits.quickForm)
     * [new quickForm(event, [eventType])](#new_Morebits.quickForm_new)
     * _instance_
-        * [.render()](#Morebits.quickForm+render) ‚áí <code>HTMLElement</code>
-        * [.append(data)](#Morebits.quickForm+append) ‚áí [<code>element</code>](#Morebits.quickForm.element)
+        * [.render()](#Morebits.quickForm+render) ⇒ <code>HTMLElement</code>
+        * [.append(data)](#Morebits.quickForm+append) ⇒ [<code>element</code>](#Morebits.quickForm.element)
     * _static_
         * [.element](#Morebits.quickForm.element)
             * [new Morebits.quickForm.element(data)](#new_Morebits.quickForm.element_new)
             * _instance_
-                * [.append(data)](#Morebits.quickForm.element+append) ‚áí [<code>element</code>](#Morebits.quickForm.element)
-                * [.render()](#Morebits.quickForm.element+render) ‚áí <code>HTMLElement</code>
+                * [.append(data)](#Morebits.quickForm.element+append) ⇒ [<code>element</code>](#Morebits.quickForm.element)
+                * [.render()](#Morebits.quickForm.element+render) ⇒ <code>HTMLElement</code>
                 * [.compute()](#Morebits.quickForm.element+compute)
             * _static_
                 * [.id](#Morebits.quickForm.element.id) : <code>number</code>
                 * [.generateTooltip(node, data)](#Morebits.quickForm.element.generateTooltip)
-        * [.getInputData(form)](#Morebits.quickForm.getInputData) ‚áí <code>object</code>
-        * [.getElements(form, fieldName)](#Morebits.quickForm.getElements) ‚áí <code>Array.&lt;HTMLElement&gt;</code>
-        * [.getCheckboxOrRadio(elementArray, value)](#Morebits.quickForm.getCheckboxOrRadio) ‚áí <code>HTMLInputElement</code>
-        * [.getElementContainer(element)](#Morebits.quickForm.getElementContainer) ‚áí <code>HTMLElement</code>
-        * [.getElementLabelObject(element)](#Morebits.quickForm.getElementLabelObject) ‚áí <code>HTMLElement</code>
-        * [.getElementLabel(element)](#Morebits.quickForm.getElementLabel) ‚áí <code>string</code>
-        * [.setElementLabel(element, labelText)](#Morebits.quickForm.setElementLabel) ‚áí <code>boolean</code>
-        * [.overrideElementLabel(element, temporaryLabelText)](#Morebits.quickForm.overrideElementLabel) ‚áí <code>boolean</code>
-        * [.resetElementLabel(element)](#Morebits.quickForm.resetElementLabel) ‚áí <code>boolean</code>
+        * [.getInputData(form)](#Morebits.quickForm.getInputData) ⇒ <code>object</code>
+        * [.getElements(form, fieldName)](#Morebits.quickForm.getElements) ⇒ <code>Array.&lt;HTMLElement&gt;</code>
+        * [.getCheckboxOrRadio(elementArray, value)](#Morebits.quickForm.getCheckboxOrRadio) ⇒ <code>HTMLInputElement</code>
+        * [.getElementContainer(element)](#Morebits.quickForm.getElementContainer) ⇒ <code>HTMLElement</code>
+        * [.getElementLabelObject(element)](#Morebits.quickForm.getElementLabelObject) ⇒ <code>HTMLElement</code>
+        * [.getElementLabel(element)](#Morebits.quickForm.getElementLabel) ⇒ <code>string</code>
+        * [.setElementLabel(element, labelText)](#Morebits.quickForm.setElementLabel) ⇒ <code>boolean</code>
+        * [.overrideElementLabel(element, temporaryLabelText)](#Morebits.quickForm.overrideElementLabel) ⇒ <code>boolean</code>
+        * [.resetElementLabel(element)](#Morebits.quickForm.resetElementLabel) ⇒ <code>boolean</code>
         * [.setElementVisibility(element, [visibility])](#Morebits.quickForm.setElementVisibility)
         * [.setElementTooltipVisibility(element, [visibility])](#Morebits.quickForm.setElementTooltipVisibility)
 
@@ -308,13 +310,13 @@ Creation of simple and standard forms without much specific coding.
 
 <a name="Morebits.quickForm+render"></a>
 
-#### quickForm.render() ‚áí <code>HTMLElement</code>
+#### quickForm.render() ⇒ <code>HTMLElement</code>
 Renders the HTML output of the quickForm.
 
 **Kind**: instance method of [<code>quickForm</code>](#Morebits.quickForm)  
 <a name="Morebits.quickForm+append"></a>
 
-#### quickForm.append(data) ‚áí [<code>element</code>](#Morebits.quickForm.element)
+#### quickForm.append(data) ⇒ [<code>element</code>](#Morebits.quickForm.element)
 Append element to the form.
 
 **Kind**: instance method of [<code>quickForm</code>](#Morebits.quickForm)  
@@ -341,8 +343,8 @@ a quickform element is constructed.</p>
 * [.element](#Morebits.quickForm.element)
     * [new Morebits.quickForm.element(data)](#new_Morebits.quickForm.element_new)
     * _instance_
-        * [.append(data)](#Morebits.quickForm.element+append) ‚áí [<code>element</code>](#Morebits.quickForm.element)
-        * [.render()](#Morebits.quickForm.element+render) ‚áí <code>HTMLElement</code>
+        * [.append(data)](#Morebits.quickForm.element+append) ⇒ [<code>element</code>](#Morebits.quickForm.element)
+        * [.render()](#Morebits.quickForm.element+render) ⇒ <code>HTMLElement</code>
         * [.compute()](#Morebits.quickForm.element+compute)
     * _static_
         * [.id](#Morebits.quickForm.element.id) : <code>number</code>
@@ -415,7 +417,7 @@ new Morebits.quickForm.element({
 ```
 <a name="Morebits.quickForm.element+append"></a>
 
-##### element.append(data) ‚áí [<code>element</code>](#Morebits.quickForm.element)
+##### element.append(data) ⇒ [<code>element</code>](#Morebits.quickForm.element)
 Appends an element to current element.
 
 **Kind**: instance method of [<code>element</code>](#Morebits.quickForm.element)  
@@ -436,7 +438,7 @@ create the quickForm element.</p>
 
 <a name="Morebits.quickForm.element+render"></a>
 
-##### element.render() ‚áí <code>HTMLElement</code>
+##### element.render() ⇒ <code>HTMLElement</code>
 Renders the HTML output for the quickForm element.  This should be called
 without parameters: `form.render()`.
 
@@ -474,7 +476,7 @@ Create a jQuery UI-based tooltip.
 
 <a name="Morebits.quickForm.getInputData"></a>
 
-#### quickForm.getInputData(form) ‚áí <code>object</code>
+#### quickForm.getInputData(form) ⇒ <code>object</code>
 Returns an object containing all filled form data entered by the user, with the object
 keys being the form element names. Disabled fields will be ignored, but not hidden fields.
 
@@ -494,7 +496,7 @@ keys being the form element names. Disabled fields will be ignored, but not hidd
 
 <a name="Morebits.quickForm.getElements"></a>
 
-#### quickForm.getElements(form, fieldName) ‚áí <code>Array.&lt;HTMLElement&gt;</code>
+#### quickForm.getElements(form, fieldName) ⇒ <code>Array.&lt;HTMLElement&gt;</code>
 Returns all form elements with a given field name or ID.
 
 **Kind**: static method of [<code>quickForm</code>](#Morebits.quickForm)  
@@ -516,7 +518,7 @@ Returns all form elements with a given field name or ID.
 
 <a name="Morebits.quickForm.getCheckboxOrRadio"></a>
 
-#### quickForm.getCheckboxOrRadio(elementArray, value) ‚áí <code>HTMLInputElement</code>
+#### quickForm.getCheckboxOrRadio(elementArray, value) ⇒ <code>HTMLInputElement</code>
 Searches the array of elements for a checkbox or radio button with a certain
 `value` attribute, and returns the first such element. Returns null if not found.
 
@@ -539,7 +541,7 @@ Searches the array of elements for a checkbox or radio button with a certain
 
 <a name="Morebits.quickForm.getElementContainer"></a>
 
-#### quickForm.getElementContainer(element) ‚áí <code>HTMLElement</code>
+#### quickForm.getElementContainer(element) ⇒ <code>HTMLElement</code>
 Returns the &lt;div> containing the form element, or the form element itself
 May not work as expected on checkboxes or radios.
 
@@ -558,7 +560,7 @@ May not work as expected on checkboxes or radios.
 
 <a name="Morebits.quickForm.getElementLabelObject"></a>
 
-#### quickForm.getElementLabelObject(element) ‚áí <code>HTMLElement</code>
+#### quickForm.getElementLabelObject(element) ⇒ <code>HTMLElement</code>
 Gets the HTML element that contains the label of the given form element
 (mainly for internal use).
 
@@ -577,7 +579,7 @@ Gets the HTML element that contains the label of the given form element
 
 <a name="Morebits.quickForm.getElementLabel"></a>
 
-#### quickForm.getElementLabel(element) ‚áí <code>string</code>
+#### quickForm.getElementLabel(element) ⇒ <code>string</code>
 Gets the label text of the element.
 
 **Kind**: static method of [<code>quickForm</code>](#Morebits.quickForm)  
@@ -595,7 +597,7 @@ Gets the label text of the element.
 
 <a name="Morebits.quickForm.setElementLabel"></a>
 
-#### quickForm.setElementLabel(element, labelText) ‚áí <code>boolean</code>
+#### quickForm.setElementLabel(element, labelText) ⇒ <code>boolean</code>
 Sets the label of the element to the given text.
 
 **Kind**: static method of [<code>quickForm</code>](#Morebits.quickForm)  
@@ -616,7 +618,7 @@ Sets the label of the element to the given text.
 
 <a name="Morebits.quickForm.overrideElementLabel"></a>
 
-#### quickForm.overrideElementLabel(element, temporaryLabelText) ‚áí <code>boolean</code>
+#### quickForm.overrideElementLabel(element, temporaryLabelText) ⇒ <code>boolean</code>
 Stores the element's current label, and temporarily sets the label to the given text.
 
 **Kind**: static method of [<code>quickForm</code>](#Morebits.quickForm)  
@@ -637,7 +639,7 @@ Stores the element's current label, and temporarily sets the label to the given 
 
 <a name="Morebits.quickForm.resetElementLabel"></a>
 
-#### quickForm.resetElementLabel(element) ‚áí <code>boolean</code>
+#### quickForm.resetElementLabel(element) ⇒ <code>boolean</code>
 Restores the label stored by overrideElementLabel.
 
 **Kind**: static method of [<code>quickForm</code>](#Morebits.quickForm)  
@@ -707,7 +709,7 @@ Shows or hides the question mark icon (which displays the tooltip) next to a for
     * _instance_
         * [.content](#Morebits.unbinder+content)
         * [.unbind(prefix, postfix)](#Morebits.unbinder+unbind)
-        * [.rebind()](#Morebits.unbinder+rebind) ‚áí <code>string</code>
+        * [.rebind()](#Morebits.unbinder+rebind) ⇒ <code>string</code>
     * _static_
         * [.getCallback()](#Morebits.unbinder.getCallback)
 
@@ -765,7 +767,7 @@ Hide the region encapsulated by the `prefix` and `postfix` from string processin
 
 <a name="Morebits.unbinder+rebind"></a>
 
-#### unbinder.rebind() ‚áí <code>string</code>
+#### unbinder.rebind() ⇒ <code>string</code>
 Restore the hidden portion of the `content` string.
 
 **Kind**: instance method of [<code>unbinder</code>](#Morebits.unbinder)  
@@ -781,23 +783,23 @@ Restore the hidden portion of the `content` string.
 
 * [.date](#Morebits.date)
     * [new Morebits.date()](#new_Morebits.date_new)
-    * [.isValid()](#Morebits.date+isValid) ‚áí <code>boolean</code>
-    * [.isBefore(date)](#Morebits.date+isBefore) ‚áí <code>boolean</code>
-    * [.isAfter(date)](#Morebits.date+isAfter) ‚áí <code>boolean</code>
-    * [.getUTCMonthName()](#Morebits.date+getUTCMonthName) ‚áí <code>string</code>
-    * [.getUTCMonthNameAbbrev()](#Morebits.date+getUTCMonthNameAbbrev) ‚áí <code>string</code>
-    * [.getMonthName()](#Morebits.date+getMonthName) ‚áí <code>string</code>
-    * [.getMonthNameAbbrev()](#Morebits.date+getMonthNameAbbrev) ‚áí <code>string</code>
-    * [.getUTCDayName()](#Morebits.date+getUTCDayName) ‚áí <code>string</code>
-    * [.getUTCDayNameAbbrev()](#Morebits.date+getUTCDayNameAbbrev) ‚áí <code>string</code>
-    * [.getDayName()](#Morebits.date+getDayName) ‚áí <code>string</code>
-    * [.getDayNameAbbrev()](#Morebits.date+getDayNameAbbrev) ‚áí <code>string</code>
-    * [.add(number, unit)](#Morebits.date+add) ‚áí [<code>date</code>](#Morebits.date)
-    * [.subtract(number, unit)](#Morebits.date+subtract) ‚áí [<code>date</code>](#Morebits.date)
-    * [.format(formatstr, [zone])](#Morebits.date+format) ‚áí <code>string</code>
-    * [.calendar([zone])](#Morebits.date+calendar) ‚áí <code>string</code>
-    * [.monthHeaderRegex()](#Morebits.date+monthHeaderRegex) ‚áí <code>RegExp</code>
-    * [.monthHeader([level])](#Morebits.date+monthHeader) ‚áí <code>string</code>
+    * [.isValid()](#Morebits.date+isValid) ⇒ <code>boolean</code>
+    * [.isBefore(date)](#Morebits.date+isBefore) ⇒ <code>boolean</code>
+    * [.isAfter(date)](#Morebits.date+isAfter) ⇒ <code>boolean</code>
+    * [.getUTCMonthName()](#Morebits.date+getUTCMonthName) ⇒ <code>string</code>
+    * [.getUTCMonthNameAbbrev()](#Morebits.date+getUTCMonthNameAbbrev) ⇒ <code>string</code>
+    * [.getMonthName()](#Morebits.date+getMonthName) ⇒ <code>string</code>
+    * [.getMonthNameAbbrev()](#Morebits.date+getMonthNameAbbrev) ⇒ <code>string</code>
+    * [.getUTCDayName()](#Morebits.date+getUTCDayName) ⇒ <code>string</code>
+    * [.getUTCDayNameAbbrev()](#Morebits.date+getUTCDayNameAbbrev) ⇒ <code>string</code>
+    * [.getDayName()](#Morebits.date+getDayName) ⇒ <code>string</code>
+    * [.getDayNameAbbrev()](#Morebits.date+getDayNameAbbrev) ⇒ <code>string</code>
+    * [.add(number, unit)](#Morebits.date+add) ⇒ [<code>date</code>](#Morebits.date)
+    * [.subtract(number, unit)](#Morebits.date+subtract) ⇒ [<code>date</code>](#Morebits.date)
+    * [.format(formatstr, [zone])](#Morebits.date+format) ⇒ <code>string</code>
+    * [.calendar([zone])](#Morebits.date+calendar) ⇒ <code>string</code>
+    * [.monthHeaderRegex()](#Morebits.date+monthHeaderRegex) ⇒ <code>RegExp</code>
+    * [.monthHeader([level])](#Morebits.date+monthHeader) ⇒ <code>string</code>
 
 <a name="new_Morebits.date_new"></a>
 
@@ -807,11 +809,11 @@ acceptable, in addition to everything that JS Date() accepts.
 
 <a name="Morebits.date+isValid"></a>
 
-#### date.isValid() ‚áí <code>boolean</code>
+#### date.isValid() ⇒ <code>boolean</code>
 **Kind**: instance method of [<code>date</code>](#Morebits.date)  
 <a name="Morebits.date+isBefore"></a>
 
-#### date.isBefore(date) ‚áí <code>boolean</code>
+#### date.isBefore(date) ⇒ <code>boolean</code>
 **Kind**: instance method of [<code>date</code>](#Morebits.date)  
 <table>
   <thead>
@@ -827,7 +829,7 @@ acceptable, in addition to everything that JS Date() accepts.
 
 <a name="Morebits.date+isAfter"></a>
 
-#### date.isAfter(date) ‚áí <code>boolean</code>
+#### date.isAfter(date) ⇒ <code>boolean</code>
 **Kind**: instance method of [<code>date</code>](#Morebits.date)  
 <table>
   <thead>
@@ -843,39 +845,39 @@ acceptable, in addition to everything that JS Date() accepts.
 
 <a name="Morebits.date+getUTCMonthName"></a>
 
-#### date.getUTCMonthName() ‚áí <code>string</code>
+#### date.getUTCMonthName() ⇒ <code>string</code>
 **Kind**: instance method of [<code>date</code>](#Morebits.date)  
 <a name="Morebits.date+getUTCMonthNameAbbrev"></a>
 
-#### date.getUTCMonthNameAbbrev() ‚áí <code>string</code>
+#### date.getUTCMonthNameAbbrev() ⇒ <code>string</code>
 **Kind**: instance method of [<code>date</code>](#Morebits.date)  
 <a name="Morebits.date+getMonthName"></a>
 
-#### date.getMonthName() ‚áí <code>string</code>
+#### date.getMonthName() ⇒ <code>string</code>
 **Kind**: instance method of [<code>date</code>](#Morebits.date)  
 <a name="Morebits.date+getMonthNameAbbrev"></a>
 
-#### date.getMonthNameAbbrev() ‚áí <code>string</code>
+#### date.getMonthNameAbbrev() ⇒ <code>string</code>
 **Kind**: instance method of [<code>date</code>](#Morebits.date)  
 <a name="Morebits.date+getUTCDayName"></a>
 
-#### date.getUTCDayName() ‚áí <code>string</code>
+#### date.getUTCDayName() ⇒ <code>string</code>
 **Kind**: instance method of [<code>date</code>](#Morebits.date)  
 <a name="Morebits.date+getUTCDayNameAbbrev"></a>
 
-#### date.getUTCDayNameAbbrev() ‚áí <code>string</code>
+#### date.getUTCDayNameAbbrev() ⇒ <code>string</code>
 **Kind**: instance method of [<code>date</code>](#Morebits.date)  
 <a name="Morebits.date+getDayName"></a>
 
-#### date.getDayName() ‚áí <code>string</code>
+#### date.getDayName() ⇒ <code>string</code>
 **Kind**: instance method of [<code>date</code>](#Morebits.date)  
 <a name="Morebits.date+getDayNameAbbrev"></a>
 
-#### date.getDayNameAbbrev() ‚áí <code>string</code>
+#### date.getDayNameAbbrev() ⇒ <code>string</code>
 **Kind**: instance method of [<code>date</code>](#Morebits.date)  
 <a name="Morebits.date+add"></a>
 
-#### date.add(number, unit) ‚áí [<code>date</code>](#Morebits.date)
+#### date.add(number, unit) ⇒ [<code>date</code>](#Morebits.date)
 Add a given number of minutes, hours, days, months or years to the date.
 This is done in-place. The modified date object is also returned, allowing chaining.
 
@@ -901,7 +903,7 @@ This is done in-place. The modified date object is also returned, allowing chain
 
 <a name="Morebits.date+subtract"></a>
 
-#### date.subtract(number, unit) ‚áí [<code>date</code>](#Morebits.date)
+#### date.subtract(number, unit) ⇒ [<code>date</code>](#Morebits.date)
 Subtracts a given number of minutes, hours, days, months or years to the date.
 This is done in-place. The modified date object is also returned, allowing chaining.
 
@@ -927,7 +929,7 @@ This is done in-place. The modified date object is also returned, allowing chain
 
 <a name="Morebits.date+format"></a>
 
-#### date.format(formatstr, [zone]) ‚áí <code>string</code>
+#### date.format(formatstr, [zone]) ⇒ <code>string</code>
 Formats the date into a string per the given format string.
 Replacement syntax is a subset of that in moment.js:
 
@@ -942,6 +944,7 @@ Replacement syntax is a subset of that in moment.js:
 | mm | Minutes (padded) |
 | s | Seconds |
 | ss | Seconds (padded) |
+| SSS | Milliseconds fragment, padded |
 | d | Day number of the week (Sun=0) |
 | ddd | Abbreviated day name |
 | dddd | Full day name |
@@ -977,7 +980,7 @@ provided, will return the ISO-8601-formatted string.</p>
 
 <a name="Morebits.date+calendar"></a>
 
-#### date.calendar([zone]) ‚áí <code>string</code>
+#### date.calendar([zone]) ⇒ <code>string</code>
 Gives a readable relative time string such as "Yesterday at 6:43 PM" or "Last Thursday at 11:45 AM".
 Similar to `calendar` in moment.js, but with time zone support.
 
@@ -998,14 +1001,14 @@ Similar to `calendar` in moment.js, but with time zone support.
 
 <a name="Morebits.date+monthHeaderRegex"></a>
 
-#### date.monthHeaderRegex() ‚áí <code>RegExp</code>
+#### date.monthHeaderRegex() ⇒ <code>RegExp</code>
 Get a regular expression that matches wikitext section titles, such
 as `==December 2019==` or `=== Jan 2018 ===`.
 
 **Kind**: instance method of [<code>date</code>](#Morebits.date)  
 <a name="Morebits.date+monthHeader"></a>
 
-#### date.monthHeader([level]) ‚áí <code>string</code>
+#### date.monthHeader([level]) ⇒ <code>string</code>
 Creates a wikitext section header with the month and year.
 
 **Kind**: instance method of [<code>date</code>](#Morebits.date)  
@@ -1097,7 +1100,7 @@ Log the entry.
     * _instance_
         * [.link()](#Morebits.status+link)
         * [.unlink()](#Morebits.status+unlink)
-        * [.codify(obj)](#Morebits.status+codify) ‚áí <code>DocumentFragment</code>
+        * [.codify(obj)](#Morebits.status+codify) ⇒ <code>DocumentFragment</code>
         * [.update(status, type)](#Morebits.status+update)
         * [.generate()](#Morebits.status+generate)
         * [.render()](#Morebits.status+render)
@@ -1149,7 +1152,7 @@ Remove the status element node from the DOM.
 **Kind**: instance method of [<code>status</code>](#Morebits.status)  
 <a name="Morebits.status+codify"></a>
 
-#### status.codify(obj) ‚áí <code>DocumentFragment</code>
+#### status.codify(obj) ⇒ <code>DocumentFragment</code>
 Create a document fragment with the status text.
 
 **Kind**: instance method of [<code>status</code>](#Morebits.status)  
@@ -1444,7 +1447,7 @@ If no Morebits.wiki.* object is used (e.g. you&#39;re using <code>mw.Api()</code
 * [.taskManager](#Morebits.taskManager)
     * [new Morebits.taskManager()](#new_Morebits.taskManager_new)
     * [.add(func, deps)](#Morebits.taskManager+add)
-    * [.execute()](#Morebits.taskManager+execute) ‚áí <code>promise</code>
+    * [.execute()](#Morebits.taskManager+execute) ⇒ <code>promise</code>
 
 <a name="new_Morebits.taskManager_new"></a>
 
@@ -1483,7 +1486,7 @@ as arguments.
 
 <a name="Morebits.taskManager+execute"></a>
 
-#### taskManager.execute() ‚áí <code>promise</code>
+#### taskManager.execute() ⇒ <code>promise</code>
 Run all the tasks. Multiple tasks may be run at once.
 
 **Kind**: instance method of [<code>taskManager</code>](#Morebits.taskManager)  
@@ -1497,18 +1500,18 @@ Run all the tasks. Multiple tasks may be run at once.
 * [.simpleWindow](#Morebits.simpleWindow)
     * [new Morebits.simpleWindow(width, height)](#new_Morebits.simpleWindow_new)
     * _instance_
-        * [.focus()](#Morebits.simpleWindow+focus) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-        * [.close([event])](#Morebits.simpleWindow+close) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-        * [.display()](#Morebits.simpleWindow+display) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-        * [.setTitle(title)](#Morebits.simpleWindow+setTitle) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-        * [.setScriptName(name)](#Morebits.simpleWindow+setScriptName) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-        * [.setWidth(width)](#Morebits.simpleWindow+setWidth) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-        * [.setHeight(height)](#Morebits.simpleWindow+setHeight) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-        * [.setContent(content)](#Morebits.simpleWindow+setContent) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-        * [.addContent(content)](#Morebits.simpleWindow+addContent) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-        * [.purgeContent()](#Morebits.simpleWindow+purgeContent) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-        * [.addFooterLink(text, wikiPage, [prep])](#Morebits.simpleWindow+addFooterLink) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
-        * [.setModality([modal])](#Morebits.simpleWindow+setModality) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
+        * [.focus()](#Morebits.simpleWindow+focus) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+        * [.close([event])](#Morebits.simpleWindow+close) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+        * [.display()](#Morebits.simpleWindow+display) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+        * [.setTitle(title)](#Morebits.simpleWindow+setTitle) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+        * [.setScriptName(name)](#Morebits.simpleWindow+setScriptName) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+        * [.setWidth(width)](#Morebits.simpleWindow+setWidth) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+        * [.setHeight(height)](#Morebits.simpleWindow+setHeight) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+        * [.setContent(content)](#Morebits.simpleWindow+setContent) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+        * [.addContent(content)](#Morebits.simpleWindow+addContent) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+        * [.purgeContent()](#Morebits.simpleWindow+purgeContent) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+        * [.addFooterLink(text, wikiPage, [prep])](#Morebits.simpleWindow+addFooterLink) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
+        * [.setModality([modal])](#Morebits.simpleWindow+setModality) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
     * _static_
         * [.setButtonsEnabled(enabled)](#Morebits.simpleWindow.setButtonsEnabled)
 
@@ -1534,13 +1537,13 @@ A simple draggable window, now a wrapper for jQuery UI's dialog feature.
 
 <a name="Morebits.simpleWindow+focus"></a>
 
-#### simpleWindow.focus() ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
+#### simpleWindow.focus() ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
 Focuses the dialog. This might work, or on the contrary, it might not.
 
 **Kind**: instance method of [<code>simpleWindow</code>](#Morebits.simpleWindow)  
 <a name="Morebits.simpleWindow+close"></a>
 
-#### simpleWindow.close([event]) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
+#### simpleWindow.close([event]) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
 Closes the dialog. If this is set as an event handler, it will stop the event
 from doing anything more.
 
@@ -1559,14 +1562,14 @@ from doing anything more.
 
 <a name="Morebits.simpleWindow+display"></a>
 
-#### simpleWindow.display() ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
+#### simpleWindow.display() ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
 Shows the dialog. Calling display() on a dialog that has previously been closed
 might work, but it is not guaranteed.
 
 **Kind**: instance method of [<code>simpleWindow</code>](#Morebits.simpleWindow)  
 <a name="Morebits.simpleWindow+setTitle"></a>
 
-#### simpleWindow.setTitle(title) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
+#### simpleWindow.setTitle(title) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
 Sets the dialog title.
 
 **Kind**: instance method of [<code>simpleWindow</code>](#Morebits.simpleWindow)  
@@ -1584,7 +1587,7 @@ Sets the dialog title.
 
 <a name="Morebits.simpleWindow+setScriptName"></a>
 
-#### simpleWindow.setScriptName(name) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
+#### simpleWindow.setScriptName(name) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
 Sets the script name, appearing as a prefix to the title to help users determine which
 user script is producing which dialog. For instance, Twinkle modules set this to "Twinkle".
 
@@ -1603,7 +1606,7 @@ user script is producing which dialog. For instance, Twinkle modules set this to
 
 <a name="Morebits.simpleWindow+setWidth"></a>
 
-#### simpleWindow.setWidth(width) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
+#### simpleWindow.setWidth(width) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
 Sets the dialog width.
 
 **Kind**: instance method of [<code>simpleWindow</code>](#Morebits.simpleWindow)  
@@ -1621,7 +1624,7 @@ Sets the dialog width.
 
 <a name="Morebits.simpleWindow+setHeight"></a>
 
-#### simpleWindow.setHeight(height) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
+#### simpleWindow.setHeight(height) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
 Sets the dialog's maximum height. The dialog will auto-size to fit its contents,
 but the content area will grow no larger than the height given here.
 
@@ -1640,7 +1643,7 @@ but the content area will grow no larger than the height given here.
 
 <a name="Morebits.simpleWindow+setContent"></a>
 
-#### simpleWindow.setContent(content) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
+#### simpleWindow.setContent(content) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
 Sets the content of the dialog to the given element node, usually from rendering
 a [quickForm](#Morebits.quickForm).
 Re-enumerates the footer buttons, but leaves the footer links as they are.
@@ -1661,7 +1664,7 @@ Be sure to call this at least once before the dialog is displayed...
 
 <a name="Morebits.simpleWindow+addContent"></a>
 
-#### simpleWindow.addContent(content) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
+#### simpleWindow.addContent(content) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
 Adds the given element node to the dialog content.
 
 **Kind**: instance method of [<code>simpleWindow</code>](#Morebits.simpleWindow)  
@@ -1679,13 +1682,13 @@ Adds the given element node to the dialog content.
 
 <a name="Morebits.simpleWindow+purgeContent"></a>
 
-#### simpleWindow.purgeContent() ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
+#### simpleWindow.purgeContent() ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
 Removes all contents from the dialog, barring any footer links.
 
 **Kind**: instance method of [<code>simpleWindow</code>](#Morebits.simpleWindow)  
 <a name="Morebits.simpleWindow+addFooterLink"></a>
 
-#### simpleWindow.addFooterLink(text, wikiPage, [prep]) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
+#### simpleWindow.addFooterLink(text, wikiPage, [prep]) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
 Adds a link in the bottom-right corner of the dialog.
 This can be used to provide help or policy links.
 For example, Twinkle's CSD module adds a link to the CSD policy page,
@@ -1713,7 +1716,7 @@ as well as a link to Twinkle's documentation.
 
 <a name="Morebits.simpleWindow+setModality"></a>
 
-#### simpleWindow.setModality([modal]) ‚áí [<code>simpleWindow</code>](#Morebits.simpleWindow)
+#### simpleWindow.setModality([modal]) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
 Sets whether the window should be modal or not. Modal dialogs create
 an overlay below the dialog but above other page elements. This
 must be used (if necessary) before calling display().
@@ -1771,18 +1774,18 @@ Helper functions to manipulate strings.
 **Kind**: static namespace of [<code>Morebits</code>](#Morebits)  
 
 * [.string](#Morebits.string) : <code>object</code>
-    * [.toUpperCaseFirstChar(str)](#Morebits.string.toUpperCaseFirstChar) ‚áí <code>string</code>
-    * [.toLowerCaseFirstChar(str)](#Morebits.string.toLowerCaseFirstChar) ‚áí <code>string</code>
-    * [.splitWeightedByKeys(str, start, end, [skiplist])](#Morebits.string.splitWeightedByKeys) ‚áí <code>Array.&lt;string&gt;</code>
-    * [.formatReasonText(str)](#Morebits.string.formatReasonText) ‚áí <code>string</code>
-    * [.formatReasonForLog(str)](#Morebits.string.formatReasonForLog) ‚áí <code>string</code>
-    * [.safeReplace(string, pattern, replacement)](#Morebits.string.safeReplace) ‚áí <code>string</code>
-    * [.isInfinity(expiry)](#Morebits.string.isInfinity) ‚áí <code>boolean</code>
-    * [.escapeRegExp(text)](#Morebits.string.escapeRegExp) ‚áí <code>string</code>
+    * [.toUpperCaseFirstChar(str)](#Morebits.string.toUpperCaseFirstChar) ⇒ <code>string</code>
+    * [.toLowerCaseFirstChar(str)](#Morebits.string.toLowerCaseFirstChar) ⇒ <code>string</code>
+    * [.splitWeightedByKeys(str, start, end, [skiplist])](#Morebits.string.splitWeightedByKeys) ⇒ <code>Array.&lt;string&gt;</code>
+    * [.formatReasonText(str)](#Morebits.string.formatReasonText) ⇒ <code>string</code>
+    * [.formatReasonForLog(str)](#Morebits.string.formatReasonForLog) ⇒ <code>string</code>
+    * [.safeReplace(string, pattern, replacement)](#Morebits.string.safeReplace) ⇒ <code>string</code>
+    * [.isInfinity(expiry)](#Morebits.string.isInfinity) ⇒ <code>boolean</code>
+    * [.escapeRegExp(text)](#Morebits.string.escapeRegExp) ⇒ <code>string</code>
 
 <a name="Morebits.string.toUpperCaseFirstChar"></a>
 
-#### string.toUpperCaseFirstChar(str) ‚áí <code>string</code>
+#### string.toUpperCaseFirstChar(str) ⇒ <code>string</code>
 **Kind**: static method of [<code>string</code>](#Morebits.string)  
 <table>
   <thead>
@@ -1798,7 +1801,7 @@ Helper functions to manipulate strings.
 
 <a name="Morebits.string.toLowerCaseFirstChar"></a>
 
-#### string.toLowerCaseFirstChar(str) ‚áí <code>string</code>
+#### string.toLowerCaseFirstChar(str) ⇒ <code>string</code>
 **Kind**: static method of [<code>string</code>](#Morebits.string)  
 <table>
   <thead>
@@ -1814,7 +1817,7 @@ Helper functions to manipulate strings.
 
 <a name="Morebits.string.splitWeightedByKeys"></a>
 
-#### string.splitWeightedByKeys(str, start, end, [skiplist]) ‚áí <code>Array.&lt;string&gt;</code>
+#### string.splitWeightedByKeys(str, start, end, [skiplist]) ⇒ <code>Array.&lt;string&gt;</code>
 Gives an array of substrings of `str` starting with `start` and
 ending with `end`, which is not in `skiplist`.
 
@@ -1843,7 +1846,7 @@ ending with `end`, which is not in `skiplist`.
 
 <a name="Morebits.string.formatReasonText"></a>
 
-#### string.formatReasonText(str) ‚áí <code>string</code>
+#### string.formatReasonText(str) ⇒ <code>string</code>
 Formats freeform "reason" (from a textarea) for deletion/other templates
 that are going to be substituted, (e.g. PROD, XFD, RPP).
 
@@ -1862,7 +1865,7 @@ that are going to be substituted, (e.g. PROD, XFD, RPP).
 
 <a name="Morebits.string.formatReasonForLog"></a>
 
-#### string.formatReasonForLog(str) ‚áí <code>string</code>
+#### string.formatReasonForLog(str) ⇒ <code>string</code>
 Formats a "reason" (from a textarea) for inclusion in a userspace log.
 
 **Kind**: static method of [<code>string</code>](#Morebits.string)  
@@ -1880,7 +1883,7 @@ Formats a "reason" (from a textarea) for inclusion in a userspace log.
 
 <a name="Morebits.string.safeReplace"></a>
 
-#### string.safeReplace(string, pattern, replacement) ‚áí <code>string</code>
+#### string.safeReplace(string, pattern, replacement) ⇒ <code>string</code>
 Like `String.prototype.replace()`, but escapes any dollar signs in
 the replacement string.  Useful when the the replacement string is
 arbitrary, such as a username or freeform user input, and could
@@ -1906,7 +1909,7 @@ contain dollar signs.
 
 <a name="Morebits.string.isInfinity"></a>
 
-#### string.isInfinity(expiry) ‚áí <code>boolean</code>
+#### string.isInfinity(expiry) ⇒ <code>boolean</code>
 Determine if the user-provided expiration will be considered an
 infinite-length by MW.
 
@@ -1926,7 +1929,7 @@ infinite-length by MW.
 
 <a name="Morebits.string.escapeRegExp"></a>
 
-#### string.escapeRegExp(text) ‚áí <code>string</code>
+#### string.escapeRegExp(text) ⇒ <code>string</code>
 Escapes a string to be used in a RegExp, replacing spaces and
 underscores with `[ _]` as they are often equivalent.
 Replaced RegExp.escape September 2020.
@@ -1954,13 +1957,13 @@ Helper functions to manipulate arrays.
 **Kind**: static namespace of [<code>Morebits</code>](#Morebits)  
 
 * [.array](#Morebits.array) : <code>object</code>
-    * [.uniq(arr)](#Morebits.array.uniq) ‚áí <code>Array</code>
-    * [.dups(arr)](#Morebits.array.dups) ‚áí <code>Array</code>
-    * [.chunk(arr, size)](#Morebits.array.chunk) ‚áí <code>Array.&lt;Array&gt;</code>
+    * [.uniq(arr)](#Morebits.array.uniq) ⇒ <code>Array</code>
+    * [.dups(arr)](#Morebits.array.dups) ⇒ <code>Array</code>
+    * [.chunk(arr, size)](#Morebits.array.chunk) ⇒ <code>Array.&lt;Array&gt;</code>
 
 <a name="Morebits.array.uniq"></a>
 
-#### array.uniq(arr) ‚áí <code>Array</code>
+#### array.uniq(arr) ⇒ <code>Array</code>
 Remove duplicated items from an array.
 
 **Kind**: static method of [<code>array</code>](#Morebits.array)  
@@ -1983,7 +1986,7 @@ Remove duplicated items from an array.
 
 <a name="Morebits.array.dups"></a>
 
-#### array.dups(arr) ‚áí <code>Array</code>
+#### array.dups(arr) ⇒ <code>Array</code>
 Remove non-duplicated items from an array.
 
 **Kind**: static method of [<code>array</code>](#Morebits.array)  
@@ -2007,7 +2010,7 @@ removed; subsequent instances of those values (duplicates) remain.
 
 <a name="Morebits.array.chunk"></a>
 
-#### array.chunk(arr, size) ‚áí <code>Array.&lt;Array&gt;</code>
+#### array.chunk(arr, size) ⇒ <code>Array.&lt;Array&gt;</code>
 Break up an array into smaller arrays.
 
 **Kind**: static method of [<code>array</code>](#Morebits.array)  
@@ -2079,12 +2082,12 @@ Various objects for wiki editing and API access, including [api](#Morebits.wiki.
         * _instance_
             * [.setParent(parent)](#Morebits.wiki.api+setParent)
             * [.setStatusElement(statusElement)](#Morebits.wiki.api+setStatusElement)
-            * [.post(callerAjaxParameters)](#Morebits.wiki.api+post) ‚áí <code>promise</code>
+            * [.post(callerAjaxParameters)](#Morebits.wiki.api+post) ⇒ <code>promise</code>
         * _static_
             * [.morebitsWikiApiUserAgent](#Morebits.wiki.api.morebitsWikiApiUserAgent) : <code>string</code>
             * [.morebitsWikiChangeTag](#Morebits.wiki.api.morebitsWikiChangeTag) : <code>string</code>
             * [.setApiUserAgent([ua])](#Morebits.wiki.api.setApiUserAgent)
-            * [.getToken()](#Morebits.wiki.api.getToken) ‚áí <code>string</code>
+            * [.getToken()](#Morebits.wiki.api.getToken) ⇒ <code>string</code>
     * [.page](#Morebits.wiki.page)
         * [new Morebits.wiki.page(pageName, [currentAction])](#new_Morebits.wiki.page_new)
         * _instance_
@@ -2093,8 +2096,8 @@ Various objects for wiki editing and API access, including [api](#Morebits.wiki.
             * [.append([onSuccess], [onFailure])](#Morebits.wiki.page+append)
             * [.prepend([onSuccess], [onFailure])](#Morebits.wiki.page+prepend)
             * [.newSection([onSuccess], [onFailure])](#Morebits.wiki.page+newSection)
-            * [.getPageName()](#Morebits.wiki.page+getPageName) ‚áí <code>string</code>
-            * [.getPageText()](#Morebits.wiki.page+getPageText) ‚áí <code>string</code>
+            * [.getPageName()](#Morebits.wiki.page+getPageName) ⇒ <code>string</code>
+            * [.getPageText()](#Morebits.wiki.page+getPageText) ⇒ <code>string</code>
             * [.setPageText(pageText)](#Morebits.wiki.page+setPageText)
             * [.setAppendText(appendText)](#Morebits.wiki.page+setAppendText)
             * [.setPrependText(prependText)](#Morebits.wiki.page+setPrependText)
@@ -2109,7 +2112,8 @@ Various objects for wiki editing and API access, including [api](#Morebits.wiki.
             * [.setMaxConflictRetries(maxConflictRetries)](#Morebits.wiki.page+setMaxConflictRetries)
             * [.setMaxRetries(maxRetries)](#Morebits.wiki.page+setMaxRetries)
             * [.setWatchlist([watchlistOption])](#Morebits.wiki.page+setWatchlist)
-            * [.setWatchlistFromPreferences([watchlistOption])](#Morebits.wiki.page+setWatchlistFromPreferences)
+            * [.setWatchlistExpiry(watchlistExpiry)](#Morebits.wiki.page+setWatchlistExpiry)
+            * <del>[.setWatchlistFromPreferences([watchlistOption])](#Morebits.wiki.page+setWatchlistFromPreferences)</del>
             * [.setFollowRedirect([followRedirect], [followCrossNsRedirect])](#Morebits.wiki.page+setFollowRedirect)
             * [.setLookupNonRedirectCreator(flag)](#Morebits.wiki.page+setLookupNonRedirectCreator)
             * [.setMoveDestination(destination)](#Morebits.wiki.page+setMoveDestination)
@@ -2117,19 +2121,20 @@ Various objects for wiki editing and API access, including [api](#Morebits.wiki.
             * [.setMoveSubpages(flag)](#Morebits.wiki.page+setMoveSubpages)
             * [.setMoveSuppressRedirect(flag)](#Morebits.wiki.page+setMoveSuppressRedirect)
             * [.setEditProtection(level, [expiry])](#Morebits.wiki.page+setEditProtection)
-            * [.getCurrentID()](#Morebits.wiki.page+getCurrentID) ‚áí <code>string</code>
-            * [.getRevisionUser()](#Morebits.wiki.page+getRevisionUser) ‚áí <code>string</code>
-            * [.getLastEditTime()](#Morebits.wiki.page+getLastEditTime) ‚áí <code>string</code>
+            * [.getCurrentID()](#Morebits.wiki.page+getCurrentID) ⇒ <code>string</code>
+            * [.getRevisionUser()](#Morebits.wiki.page+getRevisionUser) ⇒ <code>string</code>
+            * [.getLastEditTime()](#Morebits.wiki.page+getLastEditTime) ⇒ <code>string</code>
             * [.setCallbackParameters(callbackParameters)](#Morebits.wiki.page+setCallbackParameters)
-            * [.getCallbackParameters()](#Morebits.wiki.page+getCallbackParameters) ‚áí <code>object</code>
-            * [.getStatusElement()](#Morebits.wiki.page+getStatusElement) ‚áí [<code>status</code>](#Morebits.status)
+            * [.getCallbackParameters()](#Morebits.wiki.page+getCallbackParameters) ⇒ <code>object</code>
+            * [.getStatusElement()](#Morebits.wiki.page+getStatusElement) ⇒ [<code>status</code>](#Morebits.status)
             * [.setFlaggedRevs(level, [expiry])](#Morebits.wiki.page+setFlaggedRevs)
-            * [.exists()](#Morebits.wiki.page+exists) ‚áí <code>boolean</code>
-            * [.getPageID()](#Morebits.wiki.page+getPageID) ‚áí <code>string</code>
-            * [.getLoadTime()](#Morebits.wiki.page+getLoadTime) ‚áí <code>string</code>
-            * [.getCreator()](#Morebits.wiki.page+getCreator) ‚áí <code>string</code>
-            * [.getCreationTimestamp()](#Morebits.wiki.page+getCreationTimestamp) ‚áí <code>string</code>
-            * [.canEdit()](#Morebits.wiki.page+canEdit) ‚áí <code>boolean</code>
+            * [.exists()](#Morebits.wiki.page+exists) ⇒ <code>boolean</code>
+            * [.getPageID()](#Morebits.wiki.page+getPageID) ⇒ <code>string</code>
+            * [.getContentModel()](#Morebits.wiki.page+getContentModel) ⇒ <code>string</code>
+            * [.getLoadTime()](#Morebits.wiki.page+getLoadTime) ⇒ <code>string</code>
+            * [.getCreator()](#Morebits.wiki.page+getCreator) ⇒ <code>string</code>
+            * [.getCreationTimestamp()](#Morebits.wiki.page+getCreationTimestamp) ⇒ <code>string</code>
+            * [.canEdit()](#Morebits.wiki.page+canEdit) ⇒ <code>boolean</code>
             * [.lookupCreation(onSuccess)](#Morebits.wiki.page+lookupCreation)
             * [.revert([onSuccess], [onFailure])](#Morebits.wiki.page+revert)
             * [.move([onSuccess], [onFailure])](#Morebits.wiki.page+move)
@@ -2140,17 +2145,17 @@ Various objects for wiki editing and API access, including [api](#Morebits.wiki.
             * [.protect([onSuccess], [onFailure])](#Morebits.wiki.page+protect)
             * [.stabilize([onSuccess], [onFailure])](#Morebits.wiki.page+stabilize)
         * _inner_
-            * [~fnCanUseMwUserToken([action])](#Morebits.wiki.page..fnCanUseMwUserToken) ‚áí <code>boolean</code>
-            * [~fnNeedTokenInfoQuery(action)](#Morebits.wiki.page..fnNeedTokenInfoQuery) ‚áí <code>object</code>
-            * [~fnPreflightChecks(action, onFailure)](#Morebits.wiki.page..fnPreflightChecks) ‚áí <code>boolean</code>
-            * [~fnProcessChecks(action, onFailure, xml)](#Morebits.wiki.page..fnProcessChecks) ‚áí <code>boolean</code>
+            * [~fnCanUseMwUserToken([action])](#Morebits.wiki.page..fnCanUseMwUserToken) ⇒ <code>boolean</code>
+            * [~fnNeedTokenInfoQuery(action)](#Morebits.wiki.page..fnNeedTokenInfoQuery) ⇒ <code>object</code>
+            * [~fnPreflightChecks(action, onFailure)](#Morebits.wiki.page..fnPreflightChecks) ⇒ <code>boolean</code>
+            * [~fnProcessChecks(action, onFailure, xml)](#Morebits.wiki.page..fnProcessChecks) ⇒ <code>boolean</code>
     * [.preview](#Morebits.wiki.preview)
         * [new Morebits.wiki.preview(previewbox)](#new_Morebits.wiki.preview_new)
         * [.beginRender(wikitext, [pageTitle], [sectionTitle])](#Morebits.wiki.preview+beginRender)
         * [.closePreview()](#Morebits.wiki.preview+closePreview)
     * [.numberOfActionsLeft](#Morebits.wiki.numberOfActionsLeft) : <code>number</code>
     * [.nbrOfCheckpointsLeft](#Morebits.wiki.nbrOfCheckpointsLeft) : <code>number</code>
-    * <del>[.isPageRedirect()](#Morebits.wiki.isPageRedirect) ‚áí <code>boolean</code></del>
+    * <del>[.isPageRedirect()](#Morebits.wiki.isPageRedirect) ⇒ <code>boolean</code></del>
     * [.actionCompleted()](#Morebits.wiki.actionCompleted)
         * [.timeOut](#Morebits.wiki.actionCompleted.timeOut)
         * [.redirect](#Morebits.wiki.actionCompleted.redirect)
@@ -2169,12 +2174,12 @@ Various objects for wiki editing and API access, including [api](#Morebits.wiki.
     * _instance_
         * [.setParent(parent)](#Morebits.wiki.api+setParent)
         * [.setStatusElement(statusElement)](#Morebits.wiki.api+setStatusElement)
-        * [.post(callerAjaxParameters)](#Morebits.wiki.api+post) ‚áí <code>promise</code>
+        * [.post(callerAjaxParameters)](#Morebits.wiki.api+post) ⇒ <code>promise</code>
     * _static_
         * [.morebitsWikiApiUserAgent](#Morebits.wiki.api.morebitsWikiApiUserAgent) : <code>string</code>
         * [.morebitsWikiChangeTag](#Morebits.wiki.api.morebitsWikiChangeTag) : <code>string</code>
         * [.setApiUserAgent([ua])](#Morebits.wiki.api.setApiUserAgent)
-        * [.getToken()](#Morebits.wiki.api.getToken) ‚áí <code>string</code>
+        * [.getToken()](#Morebits.wiki.api.getToken) ⇒ <code>string</code>
 
 <a name="new_Morebits.wiki.api_new"></a>
 
@@ -2247,7 +2252,7 @@ Keep track of parent object for callbacks.
 
 <a name="Morebits.wiki.api+post"></a>
 
-##### api.post(callerAjaxParameters) ‚áí <code>promise</code>
+##### api.post(callerAjaxParameters) ⇒ <code>promise</code>
 Carry out the request.
 
 **Kind**: instance method of [<code>api</code>](#Morebits.wiki.api)  
@@ -2303,7 +2308,7 @@ Sets the custom user agent header.
 
 <a name="Morebits.wiki.api.getToken"></a>
 
-##### api.getToken() ‚áí <code>string</code>
+##### api.getToken() ⇒ <code>string</code>
 Get a new CSRF token on encountering token errors.
 
 **Kind**: static method of [<code>api</code>](#Morebits.wiki.api)  
@@ -2321,8 +2326,8 @@ Get a new CSRF token on encountering token errors.
         * [.append([onSuccess], [onFailure])](#Morebits.wiki.page+append)
         * [.prepend([onSuccess], [onFailure])](#Morebits.wiki.page+prepend)
         * [.newSection([onSuccess], [onFailure])](#Morebits.wiki.page+newSection)
-        * [.getPageName()](#Morebits.wiki.page+getPageName) ‚áí <code>string</code>
-        * [.getPageText()](#Morebits.wiki.page+getPageText) ‚áí <code>string</code>
+        * [.getPageName()](#Morebits.wiki.page+getPageName) ⇒ <code>string</code>
+        * [.getPageText()](#Morebits.wiki.page+getPageText) ⇒ <code>string</code>
         * [.setPageText(pageText)](#Morebits.wiki.page+setPageText)
         * [.setAppendText(appendText)](#Morebits.wiki.page+setAppendText)
         * [.setPrependText(prependText)](#Morebits.wiki.page+setPrependText)
@@ -2337,7 +2342,8 @@ Get a new CSRF token on encountering token errors.
         * [.setMaxConflictRetries(maxConflictRetries)](#Morebits.wiki.page+setMaxConflictRetries)
         * [.setMaxRetries(maxRetries)](#Morebits.wiki.page+setMaxRetries)
         * [.setWatchlist([watchlistOption])](#Morebits.wiki.page+setWatchlist)
-        * [.setWatchlistFromPreferences([watchlistOption])](#Morebits.wiki.page+setWatchlistFromPreferences)
+        * [.setWatchlistExpiry(watchlistExpiry)](#Morebits.wiki.page+setWatchlistExpiry)
+        * <del>[.setWatchlistFromPreferences([watchlistOption])](#Morebits.wiki.page+setWatchlistFromPreferences)</del>
         * [.setFollowRedirect([followRedirect], [followCrossNsRedirect])](#Morebits.wiki.page+setFollowRedirect)
         * [.setLookupNonRedirectCreator(flag)](#Morebits.wiki.page+setLookupNonRedirectCreator)
         * [.setMoveDestination(destination)](#Morebits.wiki.page+setMoveDestination)
@@ -2345,19 +2351,20 @@ Get a new CSRF token on encountering token errors.
         * [.setMoveSubpages(flag)](#Morebits.wiki.page+setMoveSubpages)
         * [.setMoveSuppressRedirect(flag)](#Morebits.wiki.page+setMoveSuppressRedirect)
         * [.setEditProtection(level, [expiry])](#Morebits.wiki.page+setEditProtection)
-        * [.getCurrentID()](#Morebits.wiki.page+getCurrentID) ‚áí <code>string</code>
-        * [.getRevisionUser()](#Morebits.wiki.page+getRevisionUser) ‚áí <code>string</code>
-        * [.getLastEditTime()](#Morebits.wiki.page+getLastEditTime) ‚áí <code>string</code>
+        * [.getCurrentID()](#Morebits.wiki.page+getCurrentID) ⇒ <code>string</code>
+        * [.getRevisionUser()](#Morebits.wiki.page+getRevisionUser) ⇒ <code>string</code>
+        * [.getLastEditTime()](#Morebits.wiki.page+getLastEditTime) ⇒ <code>string</code>
         * [.setCallbackParameters(callbackParameters)](#Morebits.wiki.page+setCallbackParameters)
-        * [.getCallbackParameters()](#Morebits.wiki.page+getCallbackParameters) ‚áí <code>object</code>
-        * [.getStatusElement()](#Morebits.wiki.page+getStatusElement) ‚áí [<code>status</code>](#Morebits.status)
+        * [.getCallbackParameters()](#Morebits.wiki.page+getCallbackParameters) ⇒ <code>object</code>
+        * [.getStatusElement()](#Morebits.wiki.page+getStatusElement) ⇒ [<code>status</code>](#Morebits.status)
         * [.setFlaggedRevs(level, [expiry])](#Morebits.wiki.page+setFlaggedRevs)
-        * [.exists()](#Morebits.wiki.page+exists) ‚áí <code>boolean</code>
-        * [.getPageID()](#Morebits.wiki.page+getPageID) ‚áí <code>string</code>
-        * [.getLoadTime()](#Morebits.wiki.page+getLoadTime) ‚áí <code>string</code>
-        * [.getCreator()](#Morebits.wiki.page+getCreator) ‚áí <code>string</code>
-        * [.getCreationTimestamp()](#Morebits.wiki.page+getCreationTimestamp) ‚áí <code>string</code>
-        * [.canEdit()](#Morebits.wiki.page+canEdit) ‚áí <code>boolean</code>
+        * [.exists()](#Morebits.wiki.page+exists) ⇒ <code>boolean</code>
+        * [.getPageID()](#Morebits.wiki.page+getPageID) ⇒ <code>string</code>
+        * [.getContentModel()](#Morebits.wiki.page+getContentModel) ⇒ <code>string</code>
+        * [.getLoadTime()](#Morebits.wiki.page+getLoadTime) ⇒ <code>string</code>
+        * [.getCreator()](#Morebits.wiki.page+getCreator) ⇒ <code>string</code>
+        * [.getCreationTimestamp()](#Morebits.wiki.page+getCreationTimestamp) ⇒ <code>string</code>
+        * [.canEdit()](#Morebits.wiki.page+canEdit) ⇒ <code>boolean</code>
         * [.lookupCreation(onSuccess)](#Morebits.wiki.page+lookupCreation)
         * [.revert([onSuccess], [onFailure])](#Morebits.wiki.page+revert)
         * [.move([onSuccess], [onFailure])](#Morebits.wiki.page+move)
@@ -2368,10 +2375,10 @@ Get a new CSRF token on encountering token errors.
         * [.protect([onSuccess], [onFailure])](#Morebits.wiki.page+protect)
         * [.stabilize([onSuccess], [onFailure])](#Morebits.wiki.page+stabilize)
     * _inner_
-        * [~fnCanUseMwUserToken([action])](#Morebits.wiki.page..fnCanUseMwUserToken) ‚áí <code>boolean</code>
-        * [~fnNeedTokenInfoQuery(action)](#Morebits.wiki.page..fnNeedTokenInfoQuery) ‚áí <code>object</code>
-        * [~fnPreflightChecks(action, onFailure)](#Morebits.wiki.page..fnPreflightChecks) ‚áí <code>boolean</code>
-        * [~fnProcessChecks(action, onFailure, xml)](#Morebits.wiki.page..fnProcessChecks) ‚áí <code>boolean</code>
+        * [~fnCanUseMwUserToken([action])](#Morebits.wiki.page..fnCanUseMwUserToken) ⇒ <code>boolean</code>
+        * [~fnNeedTokenInfoQuery(action)](#Morebits.wiki.page..fnNeedTokenInfoQuery) ⇒ <code>object</code>
+        * [~fnPreflightChecks(action, onFailure)](#Morebits.wiki.page..fnPreflightChecks) ⇒ <code>boolean</code>
+        * [~fnProcessChecks(action, onFailure, xml)](#Morebits.wiki.page..fnProcessChecks) ⇒ <code>boolean</code>
 
 <a name="new_Morebits.wiki.page_new"></a>
 
@@ -2556,12 +2563,12 @@ Does not require calling `load()` first.
 
 <a name="Morebits.wiki.page+getPageName"></a>
 
-##### page.getPageName() ‚áí <code>string</code>
+##### page.getPageName() ⇒ <code>string</code>
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 **Returns**: <code>string</code> - The name of the loaded page, including the namespace  
 <a name="Morebits.wiki.page+getPageText"></a>
 
-##### page.getPageText() ‚áí <code>string</code>
+##### page.getPageText() ⇒ <code>string</code>
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 **Returns**: <code>string</code> - The text of the page after a successful load()  
 <a name="Morebits.wiki.page+setPageText"></a>
@@ -2816,17 +2823,44 @@ loss of token. Default: 2.</p>
   </thead>
   <tbody>
 <tr>
-    <td>[watchlistOption]</td><td><code>boolean</code></td><td><code>false</code></td><td><ul>
-<li><code>True</code>: page will be added to the user&#39;s watchlist when <code>save()</code> is called</li>
-<li><code>False</code>: watchlist status of the page will not be changed.</li>
+    <td>[watchlistOption]</td><td><code>boolean</code> | <code>string</code></td><td><code>false</code></td><td><p>Basically a mix of MW API and Twinkley options available pre-expiry:</p>
+<ul>
+<li><code>true</code>|<code>&#39;yes&#39;</code>: page will be added to the user&#39;s watchlist when the action is called</li>
+<li><code>false</code>|<code>&#39;no&#39;</code>: watchlist status of the page will not be changed.</li>
+<li><code>&#39;default&#39;</code>|<code>&#39;preferences&#39;</code>: watchlist status of the page will
+be set based on the user&#39;s preference settings when the action is
+called.  Ignores ability of default + expiry.</li>
+<li><code>&#39;unwatch&#39;</code>: explicitly unwatch the page</li>
+<li>{string|number}: watch page until the specified time (relative or absolute datestring)</li>
 </ul>
 </td>
     </tr>  </tbody>
 </table>
 
+<a name="Morebits.wiki.page+setWatchlistExpiry"></a>
+
+##### page.setWatchlistExpiry(watchlistExpiry)
+Set an expiry. setWatchlist can handle this by itself if passed a
+string, so this is here largely for completeness and compatibility.
+
+**Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>watchlistExpiry</td><td><code>string</code></td>
+    </tr>  </tbody>
+</table>
+
 <a name="Morebits.wiki.page+setWatchlistFromPreferences"></a>
 
-##### page.setWatchlistFromPreferences([watchlistOption])
+##### <del>page.setWatchlistFromPreferences([watchlistOption])</del>
+***Deprecated***
+
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 <table>
   <thead>
@@ -3000,17 +3034,17 @@ e.g. autoconfirmed, sysop, templateeditor, extendedconfirmed
 
 <a name="Morebits.wiki.page+getCurrentID"></a>
 
-##### page.getCurrentID() ‚áí <code>string</code>
+##### page.getCurrentID() ⇒ <code>string</code>
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 **Returns**: <code>string</code> - The current revision ID of the page  
 <a name="Morebits.wiki.page+getRevisionUser"></a>
 
-##### page.getRevisionUser() ‚áí <code>string</code>
+##### page.getRevisionUser() ⇒ <code>string</code>
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 **Returns**: <code>string</code> - Last editor of the page  
 <a name="Morebits.wiki.page+getLastEditTime"></a>
 
-##### page.getLastEditTime() ‚áí <code>string</code>
+##### page.getLastEditTime() ⇒ <code>string</code>
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 **Returns**: <code>string</code> - ISO 8601 timestamp at which the page was last edited.  
 <a name="Morebits.wiki.page+setCallbackParameters"></a>
@@ -3040,12 +3074,12 @@ detected upon calling `save()`.
 
 <a name="Morebits.wiki.page+getCallbackParameters"></a>
 
-##### page.getCallbackParameters() ‚áí <code>object</code>
+##### page.getCallbackParameters() ⇒ <code>object</code>
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 **Returns**: <code>object</code> - - The object previously set by `setCallbackParameters()`.  
 <a name="Morebits.wiki.page+getStatusElement"></a>
 
-##### page.getStatusElement() ‚áí [<code>status</code>](#Morebits.status)
+##### page.getStatusElement() ⇒ [<code>status</code>](#Morebits.status)
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 **Returns**: [<code>status</code>](#Morebits.status) - Status element created by the constructor.  
 <a name="Morebits.wiki.page+setFlaggedRevs"></a>
@@ -3070,33 +3104,41 @@ review. Possible options: none, autoconfirmed, review (not on enWiki).</p>
 
 <a name="Morebits.wiki.page+exists"></a>
 
-##### page.exists() ‚áí <code>boolean</code>
+##### page.exists() ⇒ <code>boolean</code>
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 **Returns**: <code>boolean</code> - True if the page existed on the wiki when it was last loaded.  
 <a name="Morebits.wiki.page+getPageID"></a>
 
-##### page.getPageID() ‚áí <code>string</code>
+##### page.getPageID() ⇒ <code>string</code>
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 **Returns**: <code>string</code> - Page ID of the page loaded. 0 if the page doesn't
 exist.  
+<a name="Morebits.wiki.page+getContentModel"></a>
+
+##### page.getContentModel() ⇒ <code>string</code>
+**Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
+**Returns**: <code>string</code> - - Content model of the page.  Possible values
+include (but may not be limited to): `wikitext`, `javascript`,
+`css`, `json`, `Scribunto`, `sanitized-css`, `MassMessageListContent`.
+Also gettable via `mw.config.get('wgPageContentModel')`.  
 <a name="Morebits.wiki.page+getLoadTime"></a>
 
-##### page.getLoadTime() ‚áí <code>string</code>
+##### page.getLoadTime() ⇒ <code>string</code>
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 **Returns**: <code>string</code> - ISO 8601 timestamp at which the page was last loaded.  
 <a name="Morebits.wiki.page+getCreator"></a>
 
-##### page.getCreator() ‚áí <code>string</code>
+##### page.getCreator() ⇒ <code>string</code>
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 **Returns**: <code>string</code> - The user who created the page following `lookupCreation()`.  
 <a name="Morebits.wiki.page+getCreationTimestamp"></a>
 
-##### page.getCreationTimestamp() ‚áí <code>string</code>
+##### page.getCreationTimestamp() ⇒ <code>string</code>
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 **Returns**: <code>string</code> - The ISOString timestamp of page creation following `lookupCreation()`.  
 <a name="Morebits.wiki.page+canEdit"></a>
 
-##### page.canEdit() ‚áí <code>boolean</code>
+##### page.canEdit() ⇒ <code>boolean</code>
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 **Returns**: <code>boolean</code> - whether or not you can edit the page  
 <a name="Morebits.wiki.page+lookupCreation"></a>
@@ -3289,7 +3331,7 @@ Referred to as "pending changes" on-wiki.
 
 <a name="Morebits.wiki.page..fnCanUseMwUserToken"></a>
 
-##### page~fnCanUseMwUserToken([action]) ‚áí <code>boolean</code>
+##### page~fnCanUseMwUserToken([action]) ⇒ <code>boolean</code>
 Determines whether we can save an API call by using the csrf token sent with the page
 HTML, or whether we need to ask the server for more info (e.g. protection expiry).
 
@@ -3314,7 +3356,7 @@ Currently used for `append`, `prepend`, `newSection`, `move`,
 
 <a name="Morebits.wiki.page..fnNeedTokenInfoQuery"></a>
 
-##### page~fnNeedTokenInfoQuery(action) ‚áí <code>object</code>
+##### page~fnNeedTokenInfoQuery(action) ⇒ <code>object</code>
 When functions can't use [fnCanUseMwUserToken](#Morebits.wiki.page..fnCanUseMwUserToken) or
 require checking protection, maintain the query in one place. Used
 for [delete](#Morebits.wiki.page+deletePage), [undelete](#Morebits.wiki.page+undeletePage), [protect](#Morebits.wiki.page+protect), [stabilize](#Morebits.wiki.page+stabilize), and [move](#Morebits.wiki.page+move) (basically, just not [load](#Morebits.wiki.page+load)).
@@ -3337,7 +3379,7 @@ for [delete](#Morebits.wiki.page+deletePage), [undelete](#Morebits.wiki.page+und
 
 <a name="Morebits.wiki.page..fnPreflightChecks"></a>
 
-##### page~fnPreflightChecks(action, onFailure) ‚áí <code>boolean</code>
+##### page~fnPreflightChecks(action, onFailure) ⇒ <code>boolean</code>
 Common checks for action methods. Used for move, undelete, delete,
 protect, stabilize
 
@@ -3360,7 +3402,7 @@ protect, stabilize
 
 <a name="Morebits.wiki.page..fnProcessChecks"></a>
 
-##### page~fnProcessChecks(action, onFailure, xml) ‚áí <code>boolean</code>
+##### page~fnProcessChecks(action, onFailure, xml) ⇒ <code>boolean</code>
 Common checks for fnProcess functions (`fnProcessDelete`, `fnProcessMove`, etc.
 Used for move, undelete, delete, protect, stabilize.
 
@@ -3461,7 +3503,7 @@ Hides the preview box and clears it.
 **Kind**: static property of [<code>wiki</code>](#Morebits.wiki)  
 <a name="Morebits.wiki.isPageRedirect"></a>
 
-#### <del>wiki.isPageRedirect() ‚áí <code>boolean</code></del>
+#### <del>wiki.isPageRedirect() ⇒ <code>boolean</code></del>
 ***Deprecated***
 
 **Kind**: static method of [<code>wiki</code>](#Morebits.wiki)  
@@ -3535,13 +3577,13 @@ Wikitext manipulation.
 * [.wikitext](#Morebits.wikitext) : <code>object</code>
     * [.page](#Morebits.wikitext.page)
         * [new Morebits.wikitext.page(text)](#new_Morebits.wikitext.page_new)
-        * [.removeLink(link_target)](#Morebits.wikitext.page+removeLink) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-        * [.commentOutImage(image, reason)](#Morebits.wikitext.page+commentOutImage) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-        * [.addToImageComment(image, data)](#Morebits.wikitext.page+addToImageComment) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-        * [.removeTemplate(template)](#Morebits.wikitext.page+removeTemplate) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-        * [.insertAfterTemplates(tag, regex, [flags], preRegex)](#Morebits.wikitext.page+insertAfterTemplates) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-        * [.getText()](#Morebits.wikitext.page+getText) ‚áí <code>string</code>
-    * [.parseTemplate(text, [start])](#Morebits.wikitext.parseTemplate) ‚áí <code>object</code>
+        * [.removeLink(link_target)](#Morebits.wikitext.page+removeLink) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+        * [.commentOutImage(image, reason)](#Morebits.wikitext.page+commentOutImage) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+        * [.addToImageComment(image, data)](#Morebits.wikitext.page+addToImageComment) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+        * [.removeTemplate(template)](#Morebits.wikitext.page+removeTemplate) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+        * [.insertAfterTemplates(tag, regex, [flags], preRegex)](#Morebits.wikitext.page+insertAfterTemplates) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+        * [.getText()](#Morebits.wikitext.page+getText) ⇒ <code>string</code>
+    * [.parseTemplate(text, [start])](#Morebits.wikitext.parseTemplate) ⇒ <code>object</code>
 
 <a name="Morebits.wikitext.page"></a>
 
@@ -3550,12 +3592,12 @@ Wikitext manipulation.
 
 * [.page](#Morebits.wikitext.page)
     * [new Morebits.wikitext.page(text)](#new_Morebits.wikitext.page_new)
-    * [.removeLink(link_target)](#Morebits.wikitext.page+removeLink) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-    * [.commentOutImage(image, reason)](#Morebits.wikitext.page+commentOutImage) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-    * [.addToImageComment(image, data)](#Morebits.wikitext.page+addToImageComment) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-    * [.removeTemplate(template)](#Morebits.wikitext.page+removeTemplate) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-    * [.insertAfterTemplates(tag, regex, [flags], preRegex)](#Morebits.wikitext.page+insertAfterTemplates) ‚áí [<code>page</code>](#Morebits.wikitext.page)
-    * [.getText()](#Morebits.wikitext.page+getText) ‚áí <code>string</code>
+    * [.removeLink(link_target)](#Morebits.wikitext.page+removeLink) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+    * [.commentOutImage(image, reason)](#Morebits.wikitext.page+commentOutImage) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+    * [.addToImageComment(image, data)](#Morebits.wikitext.page+addToImageComment) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+    * [.removeTemplate(template)](#Morebits.wikitext.page+removeTemplate) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+    * [.insertAfterTemplates(tag, regex, [flags], preRegex)](#Morebits.wikitext.page+insertAfterTemplates) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+    * [.getText()](#Morebits.wikitext.page+getText) ⇒ <code>string</code>
 
 <a name="new_Morebits.wikitext.page_new"></a>
 
@@ -3577,7 +3619,7 @@ Adjust and manipulate the wikitext of a page.
 
 <a name="Morebits.wikitext.page+removeLink"></a>
 
-##### page.removeLink(link_target) ‚áí [<code>page</code>](#Morebits.wikitext.page)
+##### page.removeLink(link_target) ⇒ [<code>page</code>](#Morebits.wikitext.page)
 Removes links to `link_target` from the page text.
 Files and Categories become links with a leading colon
 (e.g. [[:File:Test.png]]); otherwise, allow for an optional leading
@@ -3598,7 +3640,7 @@ colon (e.g. [[:User:Test]]).
 
 <a name="Morebits.wikitext.page+commentOutImage"></a>
 
-##### page.commentOutImage(image, reason) ‚áí [<code>page</code>](#Morebits.wikitext.page)
+##### page.commentOutImage(image, reason) ⇒ [<code>page</code>](#Morebits.wikitext.page)
 Comments out images from page text; if used in a gallery, deletes the whole line.
 If used as a template argument (not necessarily with `File:` prefix), the template parameter is commented out.
 
@@ -3621,7 +3663,7 @@ If used as a template argument (not necessarily with `File:` prefix), the templa
 
 <a name="Morebits.wikitext.page+addToImageComment"></a>
 
-##### page.addToImageComment(image, data) ‚áí [<code>page</code>](#Morebits.wikitext.page)
+##### page.addToImageComment(image, data) ⇒ [<code>page</code>](#Morebits.wikitext.page)
 Converts uses of [[File:`image`]] to [[File:`image`|`data`]].
 
 **Kind**: instance method of [<code>page</code>](#Morebits.wikitext.page)  
@@ -3643,7 +3685,7 @@ Converts uses of [[File:`image`]] to [[File:`image`|`data`]].
 
 <a name="Morebits.wikitext.page+removeTemplate"></a>
 
-##### page.removeTemplate(template) ‚áí [<code>page</code>](#Morebits.wikitext.page)
+##### page.removeTemplate(template) ⇒ [<code>page</code>](#Morebits.wikitext.page)
 Removes transclusions of template from page text.
 
 **Kind**: instance method of [<code>page</code>](#Morebits.wikitext.page)  
@@ -3663,7 +3705,7 @@ include namespace prefix only if not in template namespace.</p>
 
 <a name="Morebits.wikitext.page+insertAfterTemplates"></a>
 
-##### page.insertAfterTemplates(tag, regex, [flags], preRegex) ‚áí [<code>page</code>](#Morebits.wikitext.page)
+##### page.insertAfterTemplates(tag, regex, [flags], preRegex) ⇒ [<code>page</code>](#Morebits.wikitext.page)
 Smartly insert a tag atop page text but after specified templates,
 such as hatnotes, short description, or deletion and protection templates.
 Notably, does *not* insert a newline after the tag.
@@ -3699,13 +3741,13 @@ before any template matches (i.e. before <code>{{</code>), such as html comments
 
 <a name="Morebits.wikitext.page+getText"></a>
 
-##### page.getText() ‚áí <code>string</code>
+##### page.getText() ⇒ <code>string</code>
 Get the manipulated wikitext.
 
 **Kind**: instance method of [<code>page</code>](#Morebits.wikitext.page)  
 <a name="Morebits.wikitext.parseTemplate"></a>
 
-#### wikitext.parseTemplate(text, [start]) ‚áí <code>object</code>
+#### wikitext.parseTemplate(text, [start]) ⇒ <code>object</code>
 Get the value of every parameter found in the wikitext of a given template.
 
 **Kind**: static method of [<code>wikitext</code>](#Morebits.wikitext)  
@@ -3734,7 +3776,7 @@ Hardcodes whether the user is a sysop, used a lot.
 **Kind**: static constant of [<code>Morebits</code>](#Morebits)  
 <a name="Morebits.userIsInGroup"></a>
 
-### Morebits.userIsInGroup(group) ‚áí <code>boolean</code>
+### Morebits.userIsInGroup(group) ⇒ <code>boolean</code>
 Simple helper function to see what groups a user might belong.
 
 **Kind**: static method of [<code>Morebits</code>](#Morebits)  
@@ -3753,7 +3795,7 @@ Simple helper function to see what groups a user might belong.
 
 <a name="Morebits.sanitizeIPv6"></a>
 
-### Morebits.sanitizeIPv6(address) ‚áí <code>string</code>
+### Morebits.sanitizeIPv6(address) ⇒ <code>string</code>
 Converts an IPv6 address to the canonical form stored and used by MediaWiki.
 JavaScript translation of the [`IP::sanitizeIP()`](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/libs/IPUtils/+/refs/heads/master/src/IPUtils.php#214)
 function from the IPUtils library.
@@ -3774,7 +3816,7 @@ function from the IPUtils library.
 
 <a name="Morebits.isPageRedirect"></a>
 
-### Morebits.isPageRedirect() ‚áí <code>boolean</code>
+### Morebits.isPageRedirect() ⇒ <code>boolean</code>
 Determines whether the current page is a redirect or soft redirect. Fails
 to detect soft redirects on edit, history, etc. pages.  Will attempt to
 detect Module:RfD, with the same failure points.
@@ -3782,7 +3824,7 @@ detect Module:RfD, with the same failure points.
 **Kind**: static method of [<code>Morebits</code>](#Morebits)  
 <a name="Morebits.pageNameRegex"></a>
 
-### Morebits.pageNameRegex(pageName) ‚áí <code>string</code>
+### Morebits.pageNameRegex(pageName) ⇒ <code>string</code>
 Create a string for use in regex matching a page name, regardless of the
 leading character's capitalization.
 
@@ -3803,7 +3845,7 @@ leading character's capitalization.
 
 <a name="Morebits.htmlNode"></a>
 
-### Morebits.htmlNode(type, content, [color]) ‚áí <code>HTMLElement</code>
+### Morebits.htmlNode(type, content, [color]) ⇒ <code>HTMLElement</code>
 Simple helper function to create a simple node.
 
 **Kind**: static method of [<code>Morebits</code>](#Morebits)  
@@ -3848,4 +3890,4 @@ with checkboxes inside a sortable table, so let's build our own.
     </tr>  </tbody>
 </table>
 
-**documentation generated on Sun Nov 22 2020**
+**documentation generated on Sat Dec 05 2020**
