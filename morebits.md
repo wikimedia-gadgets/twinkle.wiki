@@ -28,7 +28,7 @@ All the stuff here works on all browsers for which MediaWiki provides JavaScript
 
 This library is maintained by the maintainers of Twinkle.
 For queries, suggestions, help, etc., head to [Wikipedia talk:Twinkle on English Wikipedia](http://en.wikipedia.org/wiki/WT:TW).
-The latest development source is available at [GitHub](https://github.com/azatoth/twinkle/blob/master/morebits.js).
+The latest development source is available at [GitHub](https://github.com/wikimedia-gadgets/twinkle/blob/master/morebits.js).
 
 **Kind**: global namespace  
 
@@ -90,7 +90,7 @@ The latest development source is available at [GitHub](https://github.com/azatot
         * [new Morebits.userspaceLogger(logPageName)](#new_Morebits.userspaceLogger_new)
         * [.initialText](#Morebits.userspaceLogger+initialText) : <code>string</code>
         * [.headerLevel](#Morebits.userspaceLogger+headerLevel) : <code>number</code>
-        * [.log(logText, summaryText)](#Morebits.userspaceLogger+log)
+        * [.log(logText, summaryText)](#Morebits.userspaceLogger+log) ⇒ <code>JQuery.Promise</code>
     * [.status](#Morebits.status)
         * [new Morebits.status(text, stat, [type])](#new_Morebits.status_new)
         * _instance_
@@ -137,7 +137,7 @@ The latest development source is available at [GitHub](https://github.com/azatot
         * [.toUpperCaseFirstChar(str)](#Morebits.string.toUpperCaseFirstChar) ⇒ <code>string</code>
         * [.toLowerCaseFirstChar(str)](#Morebits.string.toLowerCaseFirstChar) ⇒ <code>string</code>
         * [.splitWeightedByKeys(str, start, end, [skiplist])](#Morebits.string.splitWeightedByKeys) ⇒ <code>Array.&lt;string&gt;</code>
-        * [.formatReasonText(str)](#Morebits.string.formatReasonText) ⇒ <code>string</code>
+        * [.formatReasonText(str, [addSig])](#Morebits.string.formatReasonText) ⇒ <code>string</code>
         * [.formatReasonForLog(str)](#Morebits.string.formatReasonForLog) ⇒ <code>string</code>
         * [.safeReplace(string, pattern, replacement)](#Morebits.string.safeReplace) ⇒ <code>string</code>
         * [.isInfinity(expiry)](#Morebits.string.isInfinity) ⇒ <code>boolean</code>
@@ -163,7 +163,7 @@ The latest development source is available at [GitHub](https://github.com/azatot
                 * [.setApiUserAgent([ua])](#Morebits.wiki.api.setApiUserAgent)
                 * [.getToken()](#Morebits.wiki.api.getToken) ⇒ <code>string</code>
         * [.page](#Morebits.wiki.page)
-            * [new Morebits.wiki.page(pageName, [currentAction])](#new_Morebits.wiki.page_new)
+            * [new Morebits.wiki.page(pageName, [status])](#new_Morebits.wiki.page_new)
             * _instance_
                 * [.load(onSuccess, [onFailure])](#Morebits.wiki.page+load)
                 * [.save([onSuccess], [onFailure])](#Morebits.wiki.page+save)
@@ -200,11 +200,13 @@ The latest development source is available at [GitHub](https://github.com/azatot
                 * [.getLastEditTime()](#Morebits.wiki.page+getLastEditTime) ⇒ <code>string</code>
                 * [.setCallbackParameters(callbackParameters)](#Morebits.wiki.page+setCallbackParameters)
                 * [.getCallbackParameters()](#Morebits.wiki.page+getCallbackParameters) ⇒ <code>object</code>
+                * [.setStatusElement(statusElement)](#Morebits.wiki.page+setStatusElement)
                 * [.getStatusElement()](#Morebits.wiki.page+getStatusElement) ⇒ [<code>status</code>](#Morebits.status)
                 * [.setFlaggedRevs(level, [expiry])](#Morebits.wiki.page+setFlaggedRevs)
                 * [.exists()](#Morebits.wiki.page+exists) ⇒ <code>boolean</code>
                 * [.getPageID()](#Morebits.wiki.page+getPageID) ⇒ <code>string</code>
                 * [.getContentModel()](#Morebits.wiki.page+getContentModel) ⇒ <code>string</code>
+                * [.getWatched()](#Morebits.wiki.page+getWatched) ⇒ <code>boolean</code>
                 * [.getLoadTime()](#Morebits.wiki.page+getLoadTime) ⇒ <code>string</code>
                 * [.getCreator()](#Morebits.wiki.page+getCreator) ⇒ <code>string</code>
                 * [.getCreationTimestamp()](#Morebits.wiki.page+getCreationTimestamp) ⇒ <code>string</code>
@@ -222,7 +224,7 @@ The latest development source is available at [GitHub](https://github.com/azatot
                 * [~fnCanUseMwUserToken([action])](#Morebits.wiki.page..fnCanUseMwUserToken) ⇒ <code>boolean</code>
                 * [~fnNeedTokenInfoQuery(action)](#Morebits.wiki.page..fnNeedTokenInfoQuery) ⇒ <code>object</code>
                 * [~fnPreflightChecks(action, onFailure)](#Morebits.wiki.page..fnPreflightChecks) ⇒ <code>boolean</code>
-                * [~fnProcessChecks(action, onFailure, xml)](#Morebits.wiki.page..fnProcessChecks) ⇒ <code>boolean</code>
+                * [~fnProcessChecks(action, onFailure, response)](#Morebits.wiki.page..fnProcessChecks) ⇒ <code>boolean</code>
         * [.preview](#Morebits.wiki.preview)
             * [new Morebits.wiki.preview(previewbox)](#new_Morebits.wiki.preview_new)
             * [.beginRender(wikitext, [pageTitle], [sectionTitle])](#Morebits.wiki.preview+beginRender)
@@ -241,12 +243,13 @@ The latest development source is available at [GitHub](https://github.com/azatot
         * [.page](#Morebits.wikitext.page)
             * [new Morebits.wikitext.page(text)](#new_Morebits.wikitext.page_new)
             * [.removeLink(link_target)](#Morebits.wikitext.page+removeLink) ⇒ [<code>page</code>](#Morebits.wikitext.page)
-            * [.commentOutImage(image, reason)](#Morebits.wikitext.page+commentOutImage) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+            * [.commentOutImage(image, [reason])](#Morebits.wikitext.page+commentOutImage) ⇒ [<code>page</code>](#Morebits.wikitext.page)
             * [.addToImageComment(image, data)](#Morebits.wikitext.page+addToImageComment) ⇒ [<code>page</code>](#Morebits.wikitext.page)
             * [.removeTemplate(template)](#Morebits.wikitext.page+removeTemplate) ⇒ [<code>page</code>](#Morebits.wikitext.page)
-            * [.insertAfterTemplates(tag, regex, [flags], preRegex)](#Morebits.wikitext.page+insertAfterTemplates) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+            * [.insertAfterTemplates(tag, regex, [flags], [preRegex])](#Morebits.wikitext.page+insertAfterTemplates) ⇒ [<code>page</code>](#Morebits.wikitext.page)
             * [.getText()](#Morebits.wikitext.page+getText) ⇒ <code>string</code>
         * [.parseTemplate(text, [start])](#Morebits.wikitext.parseTemplate) ⇒ <code>object</code>
+            * [~findParam([final])](#Morebits.wikitext.parseTemplate..findParam)
     * [.userIsSysop](#Morebits.userIsSysop) : <code>boolean</code>
     * [.userIsInGroup(group)](#Morebits.userIsInGroup) ⇒ <code>boolean</code>
     * [.sanitizeIPv6(address)](#Morebits.sanitizeIPv6) ⇒ <code>string</code>
@@ -748,9 +751,15 @@ The text being processed.
 <a name="Morebits.unbinder+unbind"></a>
 
 #### unbinder.unbind(prefix, postfix)
-Hide the region encapsulated by the `prefix` and `postfix` from string processing.
+Hide the region encapsulated by the `prefix` and `postfix` from
+string processing.  `prefix` and `postfix` will be used in a
+RegExp, so items that need escaping should be use `\\`.
 
 **Kind**: instance method of [<code>unbinder</code>](#Morebits.unbinder)  
+**Throws**:
+
+- If either `prefix` or `postfix` is missing.
+
 <table>
   <thead>
     <tr>
@@ -1035,7 +1044,7 @@ with no wikitext markers (==).</p>
     * [new Morebits.userspaceLogger(logPageName)](#new_Morebits.userspaceLogger_new)
     * [.initialText](#Morebits.userspaceLogger+initialText) : <code>string</code>
     * [.headerLevel](#Morebits.userspaceLogger+headerLevel) : <code>number</code>
-    * [.log(logText, summaryText)](#Morebits.userspaceLogger+log)
+    * [.log(logText, summaryText)](#Morebits.userspaceLogger+log) ⇒ <code>JQuery.Promise</code>
 
 <a name="new_Morebits.userspaceLogger_new"></a>
 
@@ -1070,7 +1079,7 @@ The header level to use for months, defaults to 3 (`===`).
 **Kind**: instance property of [<code>userspaceLogger</code>](#Morebits.userspaceLogger)  
 <a name="Morebits.userspaceLogger+log"></a>
 
-#### userspaceLogger.log(logText, summaryText)
+#### userspaceLogger.log(logText, summaryText) ⇒ <code>JQuery.Promise</code>
 Log the entry.
 
 **Kind**: instance method of [<code>userspaceLogger</code>](#Morebits.userspaceLogger)  
@@ -1153,7 +1162,9 @@ Remove the status element node from the DOM.
 <a name="Morebits.status+codify"></a>
 
 #### status.codify(obj) ⇒ <code>DocumentFragment</code>
-Create a document fragment with the status text.
+Create a document fragment with the status text, parsing as HTML.
+Runs upon construction for text (part before colon) and upon
+render/update for status (part after colon).
 
 **Kind**: instance method of [<code>status</code>](#Morebits.status)  
 <table>
@@ -1305,8 +1316,8 @@ so that they may re-use it.
 Iterates over a group of pages (or arbitrary objects) and executes a worker function
 for each.
 
-`setPageList(wikitext)`: Sets the list of pages to work on. It should be an
-array of page names (strings).
+`setPageList(pageList)`: Sets the list of pages to work on. It should be an
+array of page names strings.
 
 `setOption(optionName, optionValue)`: Sets a known option:
 - `chunkSize` (integer): The size of chunks to break the array into (default
@@ -1777,7 +1788,7 @@ Helper functions to manipulate strings.
     * [.toUpperCaseFirstChar(str)](#Morebits.string.toUpperCaseFirstChar) ⇒ <code>string</code>
     * [.toLowerCaseFirstChar(str)](#Morebits.string.toLowerCaseFirstChar) ⇒ <code>string</code>
     * [.splitWeightedByKeys(str, start, end, [skiplist])](#Morebits.string.splitWeightedByKeys) ⇒ <code>Array.&lt;string&gt;</code>
-    * [.formatReasonText(str)](#Morebits.string.formatReasonText) ⇒ <code>string</code>
+    * [.formatReasonText(str, [addSig])](#Morebits.string.formatReasonText) ⇒ <code>string</code>
     * [.formatReasonForLog(str)](#Morebits.string.formatReasonForLog) ⇒ <code>string</code>
     * [.safeReplace(string, pattern, replacement)](#Morebits.string.safeReplace) ⇒ <code>string</code>
     * [.isInfinity(expiry)](#Morebits.string.isInfinity) ⇒ <code>boolean</code>
@@ -1818,13 +1829,15 @@ Helper functions to manipulate strings.
 <a name="Morebits.string.splitWeightedByKeys"></a>
 
 #### string.splitWeightedByKeys(str, start, end, [skiplist]) ⇒ <code>Array.&lt;string&gt;</code>
-Gives an array of substrings of `str` starting with `start` and
-ending with `end`, which is not in `skiplist`.
+Gives an array of substrings of `str` - starting with `start` and
+ending with `end` - which is not in `skiplist`.  Intended for use
+on wikitext with templates or links.
 
 **Kind**: static method of [<code>string</code>](#Morebits.string)  
 **Throws**:
 
 - If the `start` and `end` strings aren't of the same length.
+- If `skiplist` isn't an array or string
 
 <table>
   <thead>
@@ -1846,9 +1859,11 @@ ending with `end`, which is not in `skiplist`.
 
 <a name="Morebits.string.formatReasonText"></a>
 
-#### string.formatReasonText(str) ⇒ <code>string</code>
-Formats freeform "reason" (from a textarea) for deletion/other templates
-that are going to be substituted, (e.g. PROD, XFD, RPP).
+#### string.formatReasonText(str, [addSig]) ⇒ <code>string</code>
+Formats freeform "reason" (from a textarea) for deletion/other
+templates that are going to be substituted, (e.g. PROD, XFD, RPP).
+Handles `|` outside a nowiki tag.
+Optionally, also adds a signature if not present already.
 
 **Kind**: static method of [<code>string</code>](#Morebits.string)  
 <table>
@@ -1860,13 +1875,17 @@ that are going to be substituted, (e.g. PROD, XFD, RPP).
   <tbody>
 <tr>
     <td>str</td><td><code>string</code></td>
+    </tr><tr>
+    <td>[addSig]</td><td><code>boolean</code></td>
     </tr>  </tbody>
 </table>
 
 <a name="Morebits.string.formatReasonForLog"></a>
 
 #### string.formatReasonForLog(str) ⇒ <code>string</code>
-Formats a "reason" (from a textarea) for inclusion in a userspace log.
+Formats a "reason" (from a textarea) for inclusion in a userspace
+log.  Replaces newlines with {{Pb}}, and adds an extra `#` before
+list items for proper formatting.
 
 **Kind**: static method of [<code>string</code>](#Morebits.string)  
 <table>
@@ -1931,7 +1950,7 @@ infinite-length by MW.
 
 #### string.escapeRegExp(text) ⇒ <code>string</code>
 Escapes a string to be used in a RegExp, replacing spaces and
-underscores with `[ _]` as they are often equivalent.
+underscores with `[_ ]` as they are often equivalent.
 Replaced RegExp.escape September 2020.
 
 **Kind**: static method of [<code>string</code>](#Morebits.string)  
@@ -2089,7 +2108,7 @@ Various objects for wiki editing and API access, including [api](#Morebits.wiki.
             * [.setApiUserAgent([ua])](#Morebits.wiki.api.setApiUserAgent)
             * [.getToken()](#Morebits.wiki.api.getToken) ⇒ <code>string</code>
     * [.page](#Morebits.wiki.page)
-        * [new Morebits.wiki.page(pageName, [currentAction])](#new_Morebits.wiki.page_new)
+        * [new Morebits.wiki.page(pageName, [status])](#new_Morebits.wiki.page_new)
         * _instance_
             * [.load(onSuccess, [onFailure])](#Morebits.wiki.page+load)
             * [.save([onSuccess], [onFailure])](#Morebits.wiki.page+save)
@@ -2126,11 +2145,13 @@ Various objects for wiki editing and API access, including [api](#Morebits.wiki.
             * [.getLastEditTime()](#Morebits.wiki.page+getLastEditTime) ⇒ <code>string</code>
             * [.setCallbackParameters(callbackParameters)](#Morebits.wiki.page+setCallbackParameters)
             * [.getCallbackParameters()](#Morebits.wiki.page+getCallbackParameters) ⇒ <code>object</code>
+            * [.setStatusElement(statusElement)](#Morebits.wiki.page+setStatusElement)
             * [.getStatusElement()](#Morebits.wiki.page+getStatusElement) ⇒ [<code>status</code>](#Morebits.status)
             * [.setFlaggedRevs(level, [expiry])](#Morebits.wiki.page+setFlaggedRevs)
             * [.exists()](#Morebits.wiki.page+exists) ⇒ <code>boolean</code>
             * [.getPageID()](#Morebits.wiki.page+getPageID) ⇒ <code>string</code>
             * [.getContentModel()](#Morebits.wiki.page+getContentModel) ⇒ <code>string</code>
+            * [.getWatched()](#Morebits.wiki.page+getWatched) ⇒ <code>boolean</code>
             * [.getLoadTime()](#Morebits.wiki.page+getLoadTime) ⇒ <code>string</code>
             * [.getCreator()](#Morebits.wiki.page+getCreator) ⇒ <code>string</code>
             * [.getCreationTimestamp()](#Morebits.wiki.page+getCreationTimestamp) ⇒ <code>string</code>
@@ -2148,7 +2169,7 @@ Various objects for wiki editing and API access, including [api](#Morebits.wiki.
             * [~fnCanUseMwUserToken([action])](#Morebits.wiki.page..fnCanUseMwUserToken) ⇒ <code>boolean</code>
             * [~fnNeedTokenInfoQuery(action)](#Morebits.wiki.page..fnNeedTokenInfoQuery) ⇒ <code>object</code>
             * [~fnPreflightChecks(action, onFailure)](#Morebits.wiki.page..fnPreflightChecks) ⇒ <code>boolean</code>
-            * [~fnProcessChecks(action, onFailure, xml)](#Morebits.wiki.page..fnProcessChecks) ⇒ <code>boolean</code>
+            * [~fnProcessChecks(action, onFailure, response)](#Morebits.wiki.page..fnProcessChecks) ⇒ <code>boolean</code>
     * [.preview](#Morebits.wiki.preview)
         * [new Morebits.wiki.preview(previewbox)](#new_Morebits.wiki.preview_new)
         * [.beginRender(wikitext, [pageTitle], [sectionTitle])](#Morebits.wiki.preview+beginRender)
@@ -2184,7 +2205,12 @@ Various objects for wiki editing and API access, including [api](#Morebits.wiki.
 <a name="new_Morebits.wiki.api_new"></a>
 
 ##### new Morebits.wiki.api(currentAction, query, [onSuccess], [statusElement], [onError])
-An easy way to talk to the MediaWiki API.
+An easy way to talk to the MediaWiki API.  Accepts either json or xml
+(default) formats; if json is selected, will default to `formatversion=2`
+unless otherwise specified.  Similarly, enforces newer `errorformat`s,
+defaulting to `html` if unspecified.  `uselang` enforced to the wiki's
+content language.
+
 In new code, the use of the last 3 parameters should be avoided, instead
 use [setStatusElement()](#Morebits.wiki.api+setStatusElement) to bind
 the status element (if needed) and use `.then()` or `.catch()` on the
@@ -2319,7 +2345,7 @@ Get a new CSRF token on encountering token errors.
 **Kind**: static class of [<code>wiki</code>](#Morebits.wiki)  
 
 * [.page](#Morebits.wiki.page)
-    * [new Morebits.wiki.page(pageName, [currentAction])](#new_Morebits.wiki.page_new)
+    * [new Morebits.wiki.page(pageName, [status])](#new_Morebits.wiki.page_new)
     * _instance_
         * [.load(onSuccess, [onFailure])](#Morebits.wiki.page+load)
         * [.save([onSuccess], [onFailure])](#Morebits.wiki.page+save)
@@ -2356,11 +2382,13 @@ Get a new CSRF token on encountering token errors.
         * [.getLastEditTime()](#Morebits.wiki.page+getLastEditTime) ⇒ <code>string</code>
         * [.setCallbackParameters(callbackParameters)](#Morebits.wiki.page+setCallbackParameters)
         * [.getCallbackParameters()](#Morebits.wiki.page+getCallbackParameters) ⇒ <code>object</code>
+        * [.setStatusElement(statusElement)](#Morebits.wiki.page+setStatusElement)
         * [.getStatusElement()](#Morebits.wiki.page+getStatusElement) ⇒ [<code>status</code>](#Morebits.status)
         * [.setFlaggedRevs(level, [expiry])](#Morebits.wiki.page+setFlaggedRevs)
         * [.exists()](#Morebits.wiki.page+exists) ⇒ <code>boolean</code>
         * [.getPageID()](#Morebits.wiki.page+getPageID) ⇒ <code>string</code>
         * [.getContentModel()](#Morebits.wiki.page+getContentModel) ⇒ <code>string</code>
+        * [.getWatched()](#Morebits.wiki.page+getWatched) ⇒ <code>boolean</code>
         * [.getLoadTime()](#Morebits.wiki.page+getLoadTime) ⇒ <code>string</code>
         * [.getCreator()](#Morebits.wiki.page+getCreator) ⇒ <code>string</code>
         * [.getCreationTimestamp()](#Morebits.wiki.page+getCreationTimestamp) ⇒ <code>string</code>
@@ -2378,11 +2406,11 @@ Get a new CSRF token on encountering token errors.
         * [~fnCanUseMwUserToken([action])](#Morebits.wiki.page..fnCanUseMwUserToken) ⇒ <code>boolean</code>
         * [~fnNeedTokenInfoQuery(action)](#Morebits.wiki.page..fnNeedTokenInfoQuery) ⇒ <code>object</code>
         * [~fnPreflightChecks(action, onFailure)](#Morebits.wiki.page..fnPreflightChecks) ⇒ <code>boolean</code>
-        * [~fnProcessChecks(action, onFailure, xml)](#Morebits.wiki.page..fnProcessChecks) ⇒ <code>boolean</code>
+        * [~fnProcessChecks(action, onFailure, response)](#Morebits.wiki.page..fnProcessChecks) ⇒ <code>boolean</code>
 
 <a name="new_Morebits.wiki.page_new"></a>
 
-##### new Morebits.wiki.page(pageName, [currentAction])
+##### new Morebits.wiki.page(pageName, [status])
 Use the MediaWiki API to load a page and optionally edit it, move it, etc.
 
 Callers are not permitted to directly access the properties of this class!
@@ -2433,7 +2461,8 @@ but it would require significant duplication of code for little benefit.
 For the current page, use <code>mw.config.get(&#39;wgPageName&#39;)</code>.</p>
 </td>
     </tr><tr>
-    <td>[currentAction]</td><td><code>string</code></td><td><p>A string describing the action about to be undertaken.</p>
+    <td>[status]</td><td><code>string</code> | <code><a href="#Morebits.status">status</a></code></td><td><p>A string describing the action about to be undertaken,
+or a Morebits.status object</p>
 </td>
     </tr>  </tbody>
 </table>
@@ -2492,8 +2521,9 @@ reinvoke `save()`.  This behavior can be disabled with
 <a name="Morebits.wiki.page+append"></a>
 
 ##### page.append([onSuccess], [onFailure])
-Adds the text provided via `setAppendText()` to the end of the page.
-Does not require calling `load()` first.
+Adds the text provided via `setAppendText()` to the end of the
+page.  Does not require calling `load()` first, unless a watchlist
+expiry is used.
 
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 <table>
@@ -2515,8 +2545,9 @@ Does not require calling `load()` first.
 <a name="Morebits.wiki.page+prepend"></a>
 
 ##### page.prepend([onSuccess], [onFailure])
-Adds the text provided via `setPrependText()` to the start of the page.
-Does not require calling `load()` first.
+Adds the text provided via `setPrependText()` to the start of the
+page.  Does not require calling `load()` first, unless a watchlist
+expiry is used.
 
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 <table>
@@ -2542,7 +2573,8 @@ Creates a new section with the text provided by `setNewSectionText()`
 and section title from `setNewSectionTitle()`.
 If `editSummary` is provided, that will be used instead of the
 autogenerated "->Title (new section" edit summary.
-Does not require calling `load()` first.
+Does not require calling `load()` first, unless a watchlist expiry
+is used.
 
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 <table>
@@ -3077,6 +3109,22 @@ detected upon calling `save()`.
 ##### page.getCallbackParameters() ⇒ <code>object</code>
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
 **Returns**: <code>object</code> - - The object previously set by `setCallbackParameters()`.  
+<a name="Morebits.wiki.page+setStatusElement"></a>
+
+##### page.setStatusElement(statusElement)
+**Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>statusElement</td><td><code><a href="#Morebits.status">status</a></code></td>
+    </tr>  </tbody>
+</table>
+
 <a name="Morebits.wiki.page+getStatusElement"></a>
 
 ##### page.getStatusElement() ⇒ [<code>status</code>](#Morebits.status)
@@ -3121,6 +3169,11 @@ exist.
 include (but may not be limited to): `wikitext`, `javascript`,
 `css`, `json`, `Scribunto`, `sanitized-css`, `MassMessageListContent`.
 Also gettable via `mw.config.get('wgPageContentModel')`.  
+<a name="Morebits.wiki.page+getWatched"></a>
+
+##### page.getWatched() ⇒ <code>boolean</code>
+**Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
+**Returns**: <code>boolean</code> - - Watched status of the page.  
 <a name="Morebits.wiki.page+getLoadTime"></a>
 
 ##### page.getLoadTime() ⇒ <code>string</code>
@@ -3332,11 +3385,12 @@ Referred to as "pending changes" on-wiki.
 <a name="Morebits.wiki.page..fnCanUseMwUserToken"></a>
 
 ##### page~fnCanUseMwUserToken([action]) ⇒ <code>boolean</code>
-Determines whether we can save an API call by using the csrf token sent with the page
-HTML, or whether we need to ask the server for more info (e.g. protection expiry).
+Determines whether we can save an API call by using the csrf token
+sent with the page HTML, or whether we need to ask the server for
+more info (e.g. protection or watchlist expiry).
 
 Currently used for `append`, `prepend`, `newSection`, `move`,
-`stabilize`, `deletePage`, and `undeletePage`. Can't use for
+`stabilize`, `deletePage`, and `undeletePage`. Not used for
 `protect` since it always needs to request protection status.
 
 **Kind**: inner method of [<code>page</code>](#Morebits.wiki.page)  
@@ -3358,11 +3412,16 @@ Currently used for `append`, `prepend`, `newSection`, `move`,
 
 ##### page~fnNeedTokenInfoQuery(action) ⇒ <code>object</code>
 When functions can't use [fnCanUseMwUserToken](#Morebits.wiki.page..fnCanUseMwUserToken) or
-require checking protection, maintain the query in one place. Used
-for [delete](#Morebits.wiki.page+deletePage), [undelete](#Morebits.wiki.page+undeletePage), [protect](#Morebits.wiki.page+protect), [stabilize](#Morebits.wiki.page+stabilize), and [move](#Morebits.wiki.page+move) (basically, just not [load](#Morebits.wiki.page+load)).
+require checking protection or watched status, maintain the query
+in one place. Used for [delete](#Morebits.wiki.page+deletePage),
+[undelete](#Morebits.wiki.page+undeletePage),
+{@link* Morebits.wiki.page#protect|protect},
+[stabilize](#Morebits.wiki.page+stabilize),
+and [move](#Morebits.wiki.page+move)
+(basically, just not [load](#Morebits.wiki.page+load)).
 
 **Kind**: inner method of [<code>page</code>](#Morebits.wiki.page)  
-**Returns**: <code>object</code> - Appropriate token query.  
+**Returns**: <code>object</code> - Appropriate query.  
 <table>
   <thead>
     <tr>
@@ -3402,7 +3461,7 @@ protect, stabilize
 
 <a name="Morebits.wiki.page..fnProcessChecks"></a>
 
-##### page~fnProcessChecks(action, onFailure, xml) ⇒ <code>boolean</code>
+##### page~fnProcessChecks(action, onFailure, response) ⇒ <code>boolean</code>
 Common checks for fnProcess functions (`fnProcessDelete`, `fnProcessMove`, etc.
 Used for move, undelete, delete, protect, stabilize.
 
@@ -3421,7 +3480,7 @@ Used for move, undelete, delete, protect, stabilize.
     <td>onFailure</td><td><code>string</code></td><td><p>Failure callback.</p>
 </td>
     </tr><tr>
-    <td>xml</td><td><code>string</code></td><td><p>The response document from the API call.</p>
+    <td>response</td><td><code>string</code></td><td><p>The response document from the API call.</p>
 </td>
     </tr>  </tbody>
 </table>
@@ -3578,12 +3637,13 @@ Wikitext manipulation.
     * [.page](#Morebits.wikitext.page)
         * [new Morebits.wikitext.page(text)](#new_Morebits.wikitext.page_new)
         * [.removeLink(link_target)](#Morebits.wikitext.page+removeLink) ⇒ [<code>page</code>](#Morebits.wikitext.page)
-        * [.commentOutImage(image, reason)](#Morebits.wikitext.page+commentOutImage) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+        * [.commentOutImage(image, [reason])](#Morebits.wikitext.page+commentOutImage) ⇒ [<code>page</code>](#Morebits.wikitext.page)
         * [.addToImageComment(image, data)](#Morebits.wikitext.page+addToImageComment) ⇒ [<code>page</code>](#Morebits.wikitext.page)
         * [.removeTemplate(template)](#Morebits.wikitext.page+removeTemplate) ⇒ [<code>page</code>](#Morebits.wikitext.page)
-        * [.insertAfterTemplates(tag, regex, [flags], preRegex)](#Morebits.wikitext.page+insertAfterTemplates) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+        * [.insertAfterTemplates(tag, regex, [flags], [preRegex])](#Morebits.wikitext.page+insertAfterTemplates) ⇒ [<code>page</code>](#Morebits.wikitext.page)
         * [.getText()](#Morebits.wikitext.page+getText) ⇒ <code>string</code>
     * [.parseTemplate(text, [start])](#Morebits.wikitext.parseTemplate) ⇒ <code>object</code>
+        * [~findParam([final])](#Morebits.wikitext.parseTemplate..findParam)
 
 <a name="Morebits.wikitext.page"></a>
 
@@ -3593,10 +3653,10 @@ Wikitext manipulation.
 * [.page](#Morebits.wikitext.page)
     * [new Morebits.wikitext.page(text)](#new_Morebits.wikitext.page_new)
     * [.removeLink(link_target)](#Morebits.wikitext.page+removeLink) ⇒ [<code>page</code>](#Morebits.wikitext.page)
-    * [.commentOutImage(image, reason)](#Morebits.wikitext.page+commentOutImage) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+    * [.commentOutImage(image, [reason])](#Morebits.wikitext.page+commentOutImage) ⇒ [<code>page</code>](#Morebits.wikitext.page)
     * [.addToImageComment(image, data)](#Morebits.wikitext.page+addToImageComment) ⇒ [<code>page</code>](#Morebits.wikitext.page)
     * [.removeTemplate(template)](#Morebits.wikitext.page+removeTemplate) ⇒ [<code>page</code>](#Morebits.wikitext.page)
-    * [.insertAfterTemplates(tag, regex, [flags], preRegex)](#Morebits.wikitext.page+insertAfterTemplates) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+    * [.insertAfterTemplates(tag, regex, [flags], [preRegex])](#Morebits.wikitext.page+insertAfterTemplates) ⇒ [<code>page</code>](#Morebits.wikitext.page)
     * [.getText()](#Morebits.wikitext.page+getText) ⇒ <code>string</code>
 
 <a name="new_Morebits.wikitext.page_new"></a>
@@ -3640,7 +3700,7 @@ colon (e.g. [[:User:Test]]).
 
 <a name="Morebits.wikitext.page+commentOutImage"></a>
 
-##### page.commentOutImage(image, reason) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+##### page.commentOutImage(image, [reason]) ⇒ [<code>page</code>](#Morebits.wikitext.page)
 Comments out images from page text; if used in a gallery, deletes the whole line.
 If used as a template argument (not necessarily with `File:` prefix), the template parameter is commented out.
 
@@ -3656,7 +3716,7 @@ If used as a template argument (not necessarily with `File:` prefix), the templa
     <td>image</td><td><code>string</code></td><td><p>Image name without <code>File:</code> prefix.</p>
 </td>
     </tr><tr>
-    <td>reason</td><td><code>string</code></td><td><p>Reason to be included in comment, alongside the commented-out image.</p>
+    <td>[reason]</td><td><code>string</code></td><td><p>Reason to be included in comment, alongside the commented-out image.</p>
 </td>
     </tr>  </tbody>
 </table>
@@ -3686,7 +3746,7 @@ Converts uses of [[File:`image`]] to [[File:`image`|`data`]].
 <a name="Morebits.wikitext.page+removeTemplate"></a>
 
 ##### page.removeTemplate(template) ⇒ [<code>page</code>](#Morebits.wikitext.page)
-Removes transclusions of template from page text.
+Remove all transclusions of a template from page text.
 
 **Kind**: instance method of [<code>page</code>](#Morebits.wikitext.page)  
 <table>
@@ -3705,16 +3765,12 @@ include namespace prefix only if not in template namespace.</p>
 
 <a name="Morebits.wikitext.page+insertAfterTemplates"></a>
 
-##### page.insertAfterTemplates(tag, regex, [flags], preRegex) ⇒ [<code>page</code>](#Morebits.wikitext.page)
+##### page.insertAfterTemplates(tag, regex, [flags], [preRegex]) ⇒ [<code>page</code>](#Morebits.wikitext.page)
 Smartly insert a tag atop page text but after specified templates,
 such as hatnotes, short description, or deletion and protection templates.
 Notably, does *not* insert a newline after the tag.
 
 **Kind**: instance method of [<code>page</code>](#Morebits.wikitext.page)  
-**Throws**:
-
-- If no tag or regex are provided.
-
 <table>
   <thead>
     <tr>
@@ -3730,10 +3786,11 @@ Notably, does *not* insert a newline after the tag.
 given as either as a (regex-valid) string or an array to be joined by pipes.</p>
 </td>
     </tr><tr>
-    <td>[flags]</td><td><code>string</code></td><td><code>&quot;i&quot;</code></td><td><p>Regex flags to apply.</p>
+    <td>[flags]</td><td><code>string</code></td><td><code>&quot;i&quot;</code></td><td><p>Regex flags to apply.  <code>&#39;&#39;</code> to provide no flags;
+other falsey values will default to <code>i</code>.</p>
 </td>
     </tr><tr>
-    <td>preRegex</td><td><code>string</code> | <code>Array.&lt;string&gt;</code></td><td></td><td><p>Optional regex string or array to match
+    <td>[preRegex]</td><td><code>string</code> | <code>Array.&lt;string&gt;</code></td><td></td><td><p>Optional regex string or array to match
 before any template matches (i.e. before <code>{{</code>), such as html comments.</p>
 </td>
     </tr>  </tbody>
@@ -3751,7 +3808,7 @@ Get the manipulated wikitext.
 Get the value of every parameter found in the wikitext of a given template.
 
 **Kind**: static method of [<code>wikitext</code>](#Morebits.wikitext)  
-**Returns**: <code>object</code> - {name: templateName, parameters: {key: value}}.FIXME TODO  
+**Returns**: <code>object</code> - `{name: templateName, parameters: {key: value}}`.  
 <table>
   <thead>
     <tr>
@@ -3764,6 +3821,26 @@ Get the value of every parameter found in the wikitext of a given template.
 </td>
     </tr><tr>
     <td>[start]</td><td><code>number</code></td><td><code>0</code></td><td><p>Index noting where in the text the template begins.</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+<a name="Morebits.wikitext.parseTemplate..findParam"></a>
+
+##### parseTemplate~findParam([final])
+Function to handle finding parameter values.
+
+**Kind**: inner method of [<code>parseTemplate</code>](#Morebits.wikitext.parseTemplate)  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Default</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>[final]</td><td><code>boolean</code></td><td><code>false</code></td><td><p>Whether this is the final
+parameter and we need to remove the trailing <code>}}</code>.</p>
 </td>
     </tr>  </tbody>
 </table>
@@ -3825,11 +3902,12 @@ detect Module:RfD, with the same failure points.
 <a name="Morebits.pageNameRegex"></a>
 
 ### Morebits.pageNameRegex(pageName) ⇒ <code>string</code>
-Create a string for use in regex matching a page name, regardless of the
-leading character's capitalization.
+Create a string for use in regex matching a page name.  Accounts for
+leading character's capitalization, underscores as spaces, and special
+characters being escaped.
 
 **Kind**: static method of [<code>Morebits</code>](#Morebits)  
-**Returns**: <code>string</code> - - For a page name `Foo bar`, returns the string `[Ff]oo bar`.  
+**Returns**: <code>string</code> - - For a page name `Foo bar`, returns the string `[Ff]oo[_ ]bar`.  
 <table>
   <thead>
     <tr>
@@ -3890,4 +3968,4 @@ with checkboxes inside a sortable table, so let's build our own.
     </tr>  </tbody>
 </table>
 
-**documentation generated on Sat Dec 05 2020**
+**documentation generated on Fri Dec 18 2020**
