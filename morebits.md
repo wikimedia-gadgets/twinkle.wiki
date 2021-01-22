@@ -103,6 +103,10 @@ The latest development source is available at [GitHub](https://github.com/wikime
         * _static_
             * [.init(root)](#Morebits.status.init)
             * [.onError(handler)](#Morebits.status.onError)
+            * [.status(text, stats)](#Morebits.status.status) ⇒ [<code>status</code>](#Morebits.status)
+            * [.info(text, stats)](#Morebits.status.info) ⇒ [<code>status</code>](#Morebits.status)
+            * [.warn(text, stats)](#Morebits.status.warn) ⇒ [<code>status</code>](#Morebits.status)
+            * [.error(text, stats)](#Morebits.status.error) ⇒ [<code>status</code>](#Morebits.status)
             * [.actionCompleted(text)](#Morebits.status.actionCompleted)
             * [.printUserText(comments, message)](#Morebits.status.printUserText)
     * [.batchOperation](#Morebits.batchOperation)
@@ -206,7 +210,7 @@ The latest development source is available at [GitHub](https://github.com/wikime
                 * [.exists()](#Morebits.wiki.page+exists) ⇒ <code>boolean</code>
                 * [.getPageID()](#Morebits.wiki.page+getPageID) ⇒ <code>string</code>
                 * [.getContentModel()](#Morebits.wiki.page+getContentModel) ⇒ <code>string</code>
-                * [.getWatched()](#Morebits.wiki.page+getWatched) ⇒ <code>boolean</code>
+                * [.getWatched()](#Morebits.wiki.page+getWatched) ⇒ <code>boolean</code> \| <code>string</code>
                 * [.getLoadTime()](#Morebits.wiki.page+getLoadTime) ⇒ <code>string</code>
                 * [.getCreator()](#Morebits.wiki.page+getCreator) ⇒ <code>string</code>
                 * [.getCreationTimestamp()](#Morebits.wiki.page+getCreationTimestamp) ⇒ <code>string</code>
@@ -255,6 +259,7 @@ The latest development source is available at [GitHub](https://github.com/wikime
     * [.sanitizeIPv6(address)](#Morebits.sanitizeIPv6) ⇒ <code>string</code>
     * [.isPageRedirect()](#Morebits.isPageRedirect) ⇒ <code>boolean</code>
     * [.pageNameRegex(pageName)](#Morebits.pageNameRegex) ⇒ <code>string</code>
+    * [.namespaceRegex(namespaces)](#Morebits.namespaceRegex) ⇒ <code>string</code>
     * [.htmlNode(type, content, [color])](#Morebits.htmlNode) ⇒ <code>HTMLElement</code>
     * [.checkboxShiftClickSupport(jQuerySelector, jQueryContext)](#Morebits.checkboxShiftClickSupport)
 
@@ -1116,6 +1121,10 @@ Log the entry.
     * _static_
         * [.init(root)](#Morebits.status.init)
         * [.onError(handler)](#Morebits.status.onError)
+        * [.status(text, stats)](#Morebits.status.status) ⇒ [<code>status</code>](#Morebits.status)
+        * [.info(text, stats)](#Morebits.status.info) ⇒ [<code>status</code>](#Morebits.status)
+        * [.warn(text, stats)](#Morebits.status.warn) ⇒ [<code>status</code>](#Morebits.status)
+        * [.error(text, stats)](#Morebits.status.error) ⇒ [<code>status</code>](#Morebits.status)
         * [.actionCompleted(text)](#Morebits.status.actionCompleted)
         * [.printUserText(comments, message)](#Morebits.status.printUserText)
 
@@ -1197,7 +1206,7 @@ Update the status.
 </td>
     </tr><tr>
     <td>type</td><td><code>string</code></td><td><p>&#39;status&#39; (blue), &#39;info&#39; (green), &#39;warn&#39;
-(red), or &#39;error&#39; (bold red). FIXME TODO possible options</p>
+(red), or &#39;error&#39; (bold red).</p>
 </td>
     </tr>  </tbody>
 </table>
@@ -1254,6 +1263,90 @@ Specify an area for status message elements to be added to.
   <tbody>
 <tr>
     <td>handler</td><td><code>function</code></td><td><p>Function to execute on error.</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+<a name="Morebits.status.status"></a>
+
+#### status.status(text, stats) ⇒ [<code>status</code>](#Morebits.status)
+**Kind**: static method of [<code>status</code>](#Morebits.status)  
+**Returns**: [<code>status</code>](#Morebits.status) - - `status`-type (blue)  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>text</td><td><code>string</code></td><td><p>Before colon</p>
+</td>
+    </tr><tr>
+    <td>stats</td><td><code>string</code></td><td><p>After colon</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+<a name="Morebits.status.info"></a>
+
+#### status.info(text, stats) ⇒ [<code>status</code>](#Morebits.status)
+**Kind**: static method of [<code>status</code>](#Morebits.status)  
+**Returns**: [<code>status</code>](#Morebits.status) - - `info`-type (green)  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>text</td><td><code>string</code></td><td><p>Before colon</p>
+</td>
+    </tr><tr>
+    <td>stats</td><td><code>string</code></td><td><p>After colon</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+<a name="Morebits.status.warn"></a>
+
+#### status.warn(text, stats) ⇒ [<code>status</code>](#Morebits.status)
+**Kind**: static method of [<code>status</code>](#Morebits.status)  
+**Returns**: [<code>status</code>](#Morebits.status) - - `warn`-type (red)  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>text</td><td><code>string</code></td><td><p>Before colon</p>
+</td>
+    </tr><tr>
+    <td>stats</td><td><code>string</code></td><td><p>After colon</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+<a name="Morebits.status.error"></a>
+
+#### status.error(text, stats) ⇒ [<code>status</code>](#Morebits.status)
+**Kind**: static method of [<code>status</code>](#Morebits.status)  
+**Returns**: [<code>status</code>](#Morebits.status) - - `error`-type (bold red)  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>text</td><td><code>string</code></td><td><p>Before colon</p>
+</td>
+    </tr><tr>
+    <td>stats</td><td><code>string</code></td><td><p>After colon</p>
 </td>
     </tr>  </tbody>
 </table>
@@ -2151,7 +2244,7 @@ Various objects for wiki editing and API access, including [api](#Morebits.wiki.
             * [.exists()](#Morebits.wiki.page+exists) ⇒ <code>boolean</code>
             * [.getPageID()](#Morebits.wiki.page+getPageID) ⇒ <code>string</code>
             * [.getContentModel()](#Morebits.wiki.page+getContentModel) ⇒ <code>string</code>
-            * [.getWatched()](#Morebits.wiki.page+getWatched) ⇒ <code>boolean</code>
+            * [.getWatched()](#Morebits.wiki.page+getWatched) ⇒ <code>boolean</code> \| <code>string</code>
             * [.getLoadTime()](#Morebits.wiki.page+getLoadTime) ⇒ <code>string</code>
             * [.getCreator()](#Morebits.wiki.page+getCreator) ⇒ <code>string</code>
             * [.getCreationTimestamp()](#Morebits.wiki.page+getCreationTimestamp) ⇒ <code>string</code>
@@ -2388,7 +2481,7 @@ Get a new CSRF token on encountering token errors.
         * [.exists()](#Morebits.wiki.page+exists) ⇒ <code>boolean</code>
         * [.getPageID()](#Morebits.wiki.page+getPageID) ⇒ <code>string</code>
         * [.getContentModel()](#Morebits.wiki.page+getContentModel) ⇒ <code>string</code>
-        * [.getWatched()](#Morebits.wiki.page+getWatched) ⇒ <code>boolean</code>
+        * [.getWatched()](#Morebits.wiki.page+getWatched) ⇒ <code>boolean</code> \| <code>string</code>
         * [.getLoadTime()](#Morebits.wiki.page+getLoadTime) ⇒ <code>string</code>
         * [.getCreator()](#Morebits.wiki.page+getCreator) ⇒ <code>string</code>
         * [.getCreationTimestamp()](#Morebits.wiki.page+getCreationTimestamp) ⇒ <code>string</code>
@@ -2858,7 +2951,7 @@ loss of token. Default: 2.</p>
     <td>[watchlistOption]</td><td><code>boolean</code> | <code>string</code></td><td><code>false</code></td><td><p>Basically a mix of MW API and Twinkley options available pre-expiry:</p>
 <ul>
 <li><code>true</code>|<code>&#39;yes&#39;</code>: page will be added to the user&#39;s watchlist when the action is called</li>
-<li><code>false</code>|<code>&#39;no&#39;</code>: watchlist status of the page will not be changed.</li>
+<li><code>false</code>|<code>&#39;no&#39;</code>|<code>&#39;nochange&#39;</code>: watchlist status of the page will not be changed.</li>
 <li><code>&#39;default&#39;</code>|<code>&#39;preferences&#39;</code>: watchlist status of the page will
 be set based on the user&#39;s preference settings when the action is
 called.  Ignores ability of default + expiry.</li>
@@ -2879,12 +2972,20 @@ string, so this is here largely for completeness and compatibility.
 <table>
   <thead>
     <tr>
-      <th>Param</th><th>Type</th>
+      <th>Param</th><th>Type</th><th>Description</th>
     </tr>
   </thead>
   <tbody>
 <tr>
-    <td>watchlistExpiry</td><td><code>string</code></td>
+    <td>watchlistExpiry</td><td><code>string</code></td><td><p>A date-like string or array of strings
+Can be relative (2 weeks) or other similarly date-like (i.e. NOT &quot;potato&quot;):
+ISO 8601: 2038-01-09T03:14:07Z
+MediaWiki: 20380109031407
+UNIX: 2147483647
+SQL: 2038-01-09 03:14:07
+Can also be <code>infinity</code> or infinity-like (<code>infinite</code>, <code>indefinite</code>, and <code>never</code>).
+See <a href="https://phabricator.wikimedia.org/source/mediawiki-libs-Timestamp/browse/master/src/ConvertibleTimestamp.php;4e53b859a9580c55958078f46dd4f3a44d0fcaa0$57-109?as=source&amp;blame=off">https://phabricator.wikimedia.org/source/mediawiki-libs-Timestamp/browse/master/src/ConvertibleTimestamp.php;4e53b859a9580c55958078f46dd4f3a44d0fcaa0$57-109?as=source&amp;blame=off</a></p>
+</td>
     </tr>  </tbody>
 </table>
 
@@ -3171,9 +3272,11 @@ include (but may not be limited to): `wikitext`, `javascript`,
 Also gettable via `mw.config.get('wgPageContentModel')`.  
 <a name="Morebits.wiki.page+getWatched"></a>
 
-##### page.getWatched() ⇒ <code>boolean</code>
+##### page.getWatched() ⇒ <code>boolean</code> \| <code>string</code>
 **Kind**: instance method of [<code>page</code>](#Morebits.wiki.page)  
-**Returns**: <code>boolean</code> - - Watched status of the page.  
+**Returns**: <code>boolean</code> \| <code>string</code> - - Watched status of the page. Boolean
+unless it's being watched temporarily, in which case returns the
+expiry string.  
 <a name="Morebits.wiki.page+getLoadTime"></a>
 
 ##### page.getLoadTime() ⇒ <code>string</code>
@@ -3681,9 +3784,6 @@ Adjust and manipulate the wikitext of a page.
 
 ##### page.removeLink(link_target) ⇒ [<code>page</code>](#Morebits.wikitext.page)
 Removes links to `link_target` from the page text.
-Files and Categories become links with a leading colon
-(e.g. [[:File:Test.png]]); otherwise, allow for an optional leading
-colon (e.g. [[:User:Test]]).
 
 **Kind**: instance method of [<code>page</code>](#Morebits.wikitext.page)  
 <table>
@@ -3874,8 +3974,9 @@ Simple helper function to see what groups a user might belong.
 
 ### Morebits.sanitizeIPv6(address) ⇒ <code>string</code>
 Converts an IPv6 address to the canonical form stored and used by MediaWiki.
-JavaScript translation of the [`IP::sanitizeIP()`](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/libs/IPUtils/+/refs/heads/master/src/IPUtils.php#214)
-function from the IPUtils library.
+JavaScript translation of the [`IP::sanitizeIP()`](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/8eb6ac3e84ea3312d391ca96c12c49e3ad0753bb/includes/utils/IP.php#131)
+function from the IPUtils library.  Adddresses are verbose, uppercase,
+normalized, and expanded to 8 words.
 
 **Kind**: static method of [<code>Morebits</code>](#Morebits)  
 <table>
@@ -3886,7 +3987,7 @@ function from the IPUtils library.
   </thead>
   <tbody>
 <tr>
-    <td>address</td><td><code>string</code></td><td><p>The IPv6 address.</p>
+    <td>address</td><td><code>string</code></td><td><p>The IPv6 address, with or without CIDR.</p>
 </td>
     </tr>  </tbody>
 </table>
@@ -3904,7 +4005,7 @@ detect Module:RfD, with the same failure points.
 ### Morebits.pageNameRegex(pageName) ⇒ <code>string</code>
 Create a string for use in regex matching a page name.  Accounts for
 leading character's capitalization, underscores as spaces, and special
-characters being escaped.
+characters being escaped.  See also [namespaceRegex](#Morebits.namespaceRegex).
 
 **Kind**: static method of [<code>Morebits</code>](#Morebits)  
 **Returns**: <code>string</code> - - For a page name `Foo bar`, returns the string `[Ff]oo[_ ]bar`.  
@@ -3921,6 +4022,37 @@ characters being escaped.
     </tr>  </tbody>
 </table>
 
+<a name="Morebits.namespaceRegex"></a>
+
+### Morebits.namespaceRegex(namespaces) ⇒ <code>string</code>
+Create a string for use in regex matching all namespace aliases, regardless
+of the capitalization and underscores/spaces.  Doesn't include the optional
+leading `:`, but if there's more than one item, wraps the list in a
+non-capturing group.  This means you can do `Morebits.namespaceRegex([4]) +
+':' + Morebits.pageNameRegex('Twinkle')` to match a full page.  Uses
+[pageNameRegex](#Morebits.pageNameRegex).
+
+**Kind**: static method of [<code>Morebits</code>](#Morebits)  
+**Returns**: <code>string</code> - - Regex-suitable string of all namespace aliases.  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>namespaces</td><td><code>Array.&lt;number&gt;</code></td><td><p>Array of namespace numbers.  Unused/invalid
+namespace numbers are silently discarded.</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+**Example**  
+```js
+// returns '(?:[Ff][Ii][Ll][Ee]|[Ii][Mm][Aa][Gg][Ee])'
+Morebits.namespaceRegex([6])
+```
 <a name="Morebits.htmlNode"></a>
 
 ### Morebits.htmlNode(type, content, [color]) ⇒ <code>HTMLElement</code>
@@ -3968,4 +4100,4 @@ with checkboxes inside a sortable table, so let's build our own.
     </tr>  </tbody>
 </table>
 
-**documentation generated on Fri Dec 18 2020**
+**documentation generated on Fri Jan 22 2021**
