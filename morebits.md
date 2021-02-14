@@ -13,6 +13,7 @@ The highlights include:
 - [wikitext](#Morebits.wikitext) - utilities for dealing with wikitext
 - [string](#Morebits.string) - utilities for manipulating strings
 - [array](#Morebits.array) - utilities for manipulating arrays
+- [ip](#Morebits.ip) - utilities to help process IP addresses
 
 Dependencies:
 - The whole thing relies on jQuery.  But most wikis should provide this by default.
@@ -69,23 +70,26 @@ The latest development source is available at [GitHub](https://github.com/wikime
             * [.getCallback()](#Morebits.unbinder.getCallback)
     * [.date](#Morebits.date)
         * [new Morebits.date()](#new_Morebits.date_new)
-        * [.isValid()](#Morebits.date+isValid) ⇒ <code>boolean</code>
-        * [.isBefore(date)](#Morebits.date+isBefore) ⇒ <code>boolean</code>
-        * [.isAfter(date)](#Morebits.date+isAfter) ⇒ <code>boolean</code>
-        * [.getUTCMonthName()](#Morebits.date+getUTCMonthName) ⇒ <code>string</code>
-        * [.getUTCMonthNameAbbrev()](#Morebits.date+getUTCMonthNameAbbrev) ⇒ <code>string</code>
-        * [.getMonthName()](#Morebits.date+getMonthName) ⇒ <code>string</code>
-        * [.getMonthNameAbbrev()](#Morebits.date+getMonthNameAbbrev) ⇒ <code>string</code>
-        * [.getUTCDayName()](#Morebits.date+getUTCDayName) ⇒ <code>string</code>
-        * [.getUTCDayNameAbbrev()](#Morebits.date+getUTCDayNameAbbrev) ⇒ <code>string</code>
-        * [.getDayName()](#Morebits.date+getDayName) ⇒ <code>string</code>
-        * [.getDayNameAbbrev()](#Morebits.date+getDayNameAbbrev) ⇒ <code>string</code>
-        * [.add(number, unit)](#Morebits.date+add) ⇒ [<code>date</code>](#Morebits.date)
-        * [.subtract(number, unit)](#Morebits.date+subtract) ⇒ [<code>date</code>](#Morebits.date)
-        * [.format(formatstr, [zone])](#Morebits.date+format) ⇒ <code>string</code>
-        * [.calendar([zone])](#Morebits.date+calendar) ⇒ <code>string</code>
-        * [.monthHeaderRegex()](#Morebits.date+monthHeaderRegex) ⇒ <code>RegExp</code>
-        * [.monthHeader([level])](#Morebits.date+monthHeader) ⇒ <code>string</code>
+        * _instance_
+            * [.isValid()](#Morebits.date+isValid) ⇒ <code>boolean</code>
+            * [.isBefore(date)](#Morebits.date+isBefore) ⇒ <code>boolean</code>
+            * [.isAfter(date)](#Morebits.date+isAfter) ⇒ <code>boolean</code>
+            * [.getUTCMonthName()](#Morebits.date+getUTCMonthName) ⇒ <code>string</code>
+            * [.getUTCMonthNameAbbrev()](#Morebits.date+getUTCMonthNameAbbrev) ⇒ <code>string</code>
+            * [.getMonthName()](#Morebits.date+getMonthName) ⇒ <code>string</code>
+            * [.getMonthNameAbbrev()](#Morebits.date+getMonthNameAbbrev) ⇒ <code>string</code>
+            * [.getUTCDayName()](#Morebits.date+getUTCDayName) ⇒ <code>string</code>
+            * [.getUTCDayNameAbbrev()](#Morebits.date+getUTCDayNameAbbrev) ⇒ <code>string</code>
+            * [.getDayName()](#Morebits.date+getDayName) ⇒ <code>string</code>
+            * [.getDayNameAbbrev()](#Morebits.date+getDayNameAbbrev) ⇒ <code>string</code>
+            * [.add(number, unit)](#Morebits.date+add) ⇒ [<code>date</code>](#Morebits.date)
+            * [.subtract(number, unit)](#Morebits.date+subtract) ⇒ [<code>date</code>](#Morebits.date)
+            * [.format(formatstr, [zone])](#Morebits.date+format) ⇒ <code>string</code>
+            * [.calendar([zone])](#Morebits.date+calendar) ⇒ <code>string</code>
+            * [.monthHeaderRegex()](#Morebits.date+monthHeaderRegex) ⇒ <code>RegExp</code>
+            * [.monthHeader([level])](#Morebits.date+monthHeader) ⇒ <code>string</code>
+        * _static_
+            * [.unitMap](#Morebits.date.unitMap) : <code>object.&lt;string, string&gt;</code>
     * [.userspaceLogger](#Morebits.userspaceLogger)
         * [new Morebits.userspaceLogger(logPageName)](#new_Morebits.userspaceLogger_new)
         * [.initialText](#Morebits.userspaceLogger+initialText) : <code>string</code>
@@ -103,10 +107,10 @@ The latest development source is available at [GitHub](https://github.com/wikime
         * _static_
             * [.init(root)](#Morebits.status.init)
             * [.onError(handler)](#Morebits.status.onError)
-            * [.status(text, stats)](#Morebits.status.status) ⇒ [<code>status</code>](#Morebits.status)
-            * [.info(text, stats)](#Morebits.status.info) ⇒ [<code>status</code>](#Morebits.status)
-            * [.warn(text, stats)](#Morebits.status.warn) ⇒ [<code>status</code>](#Morebits.status)
-            * [.error(text, stats)](#Morebits.status.error) ⇒ [<code>status</code>](#Morebits.status)
+            * [.status(text, status)](#Morebits.status.status) ⇒ [<code>status</code>](#Morebits.status)
+            * [.info(text, status)](#Morebits.status.info) ⇒ [<code>status</code>](#Morebits.status)
+            * [.warn(text, status)](#Morebits.status.warn) ⇒ [<code>status</code>](#Morebits.status)
+            * [.error(text, status)](#Morebits.status.error) ⇒ [<code>status</code>](#Morebits.status)
             * [.actionCompleted(text)](#Morebits.status.actionCompleted)
             * [.printUserText(comments, message)](#Morebits.status.printUserText)
     * [.batchOperation](#Morebits.batchOperation)
@@ -136,7 +140,13 @@ The latest development source is available at [GitHub](https://github.com/wikime
             * [.setModality([modal])](#Morebits.simpleWindow+setModality) ⇒ [<code>simpleWindow</code>](#Morebits.simpleWindow)
         * _static_
             * [.setButtonsEnabled(enabled)](#Morebits.simpleWindow.setButtonsEnabled)
+    * [.userIsSysop](#Morebits.userIsSysop) : <code>boolean</code>
     * [.pageNameNorm](#Morebits.pageNameNorm) : <code>string</code>
+    * [.ip](#Morebits.ip) : <code>object</code>
+        * [.sanitizeIPv6(address)](#Morebits.ip.sanitizeIPv6) ⇒ <code>string</code>
+        * [.isRange(ip)](#Morebits.ip.isRange) ⇒ <code>boolean</code>
+        * [.validCIDR()](#Morebits.ip.validCIDR) ⇒ <code>boolean</code>
+        * [.get64(ipv6)](#Morebits.ip.get64) ⇒ <code>boolean</code> \| <code>string</code>
     * [.string](#Morebits.string) : <code>object</code>
         * [.toUpperCaseFirstChar(str)](#Morebits.string.toUpperCaseFirstChar) ⇒ <code>string</code>
         * [.toLowerCaseFirstChar(str)](#Morebits.string.toLowerCaseFirstChar) ⇒ <code>string</code>
@@ -162,7 +172,6 @@ The latest development source is available at [GitHub](https://github.com/wikime
                 * [.setStatusElement(statusElement)](#Morebits.wiki.api+setStatusElement)
                 * [.post(callerAjaxParameters)](#Morebits.wiki.api+post) ⇒ <code>promise</code>
             * _static_
-                * [.morebitsWikiApiUserAgent](#Morebits.wiki.api.morebitsWikiApiUserAgent) : <code>string</code>
                 * [.morebitsWikiChangeTag](#Morebits.wiki.api.morebitsWikiChangeTag) : <code>string</code>
                 * [.setApiUserAgent([ua])](#Morebits.wiki.api.setApiUserAgent)
                 * [.getToken()](#Morebits.wiki.api.getToken) ⇒ <code>string</code>
@@ -254,9 +263,8 @@ The latest development source is available at [GitHub](https://github.com/wikime
             * [.getText()](#Morebits.wikitext.page+getText) ⇒ <code>string</code>
         * [.parseTemplate(text, [start])](#Morebits.wikitext.parseTemplate) ⇒ <code>object</code>
             * [~findParam([final])](#Morebits.wikitext.parseTemplate..findParam)
-    * [.userIsSysop](#Morebits.userIsSysop) : <code>boolean</code>
     * [.userIsInGroup(group)](#Morebits.userIsInGroup) ⇒ <code>boolean</code>
-    * [.sanitizeIPv6(address)](#Morebits.sanitizeIPv6) ⇒ <code>string</code>
+    * <del>[.sanitizeIPv6(address)](#Morebits.sanitizeIPv6) ⇒ <code>string</code></del>
     * [.isPageRedirect()](#Morebits.isPageRedirect) ⇒ <code>boolean</code>
     * [.pageNameRegex(pageName)](#Morebits.pageNameRegex) ⇒ <code>string</code>
     * [.namespaceRegex(namespaces)](#Morebits.namespaceRegex) ⇒ <code>string</code>
@@ -797,28 +805,32 @@ Restore the hidden portion of the `content` string.
 
 * [.date](#Morebits.date)
     * [new Morebits.date()](#new_Morebits.date_new)
-    * [.isValid()](#Morebits.date+isValid) ⇒ <code>boolean</code>
-    * [.isBefore(date)](#Morebits.date+isBefore) ⇒ <code>boolean</code>
-    * [.isAfter(date)](#Morebits.date+isAfter) ⇒ <code>boolean</code>
-    * [.getUTCMonthName()](#Morebits.date+getUTCMonthName) ⇒ <code>string</code>
-    * [.getUTCMonthNameAbbrev()](#Morebits.date+getUTCMonthNameAbbrev) ⇒ <code>string</code>
-    * [.getMonthName()](#Morebits.date+getMonthName) ⇒ <code>string</code>
-    * [.getMonthNameAbbrev()](#Morebits.date+getMonthNameAbbrev) ⇒ <code>string</code>
-    * [.getUTCDayName()](#Morebits.date+getUTCDayName) ⇒ <code>string</code>
-    * [.getUTCDayNameAbbrev()](#Morebits.date+getUTCDayNameAbbrev) ⇒ <code>string</code>
-    * [.getDayName()](#Morebits.date+getDayName) ⇒ <code>string</code>
-    * [.getDayNameAbbrev()](#Morebits.date+getDayNameAbbrev) ⇒ <code>string</code>
-    * [.add(number, unit)](#Morebits.date+add) ⇒ [<code>date</code>](#Morebits.date)
-    * [.subtract(number, unit)](#Morebits.date+subtract) ⇒ [<code>date</code>](#Morebits.date)
-    * [.format(formatstr, [zone])](#Morebits.date+format) ⇒ <code>string</code>
-    * [.calendar([zone])](#Morebits.date+calendar) ⇒ <code>string</code>
-    * [.monthHeaderRegex()](#Morebits.date+monthHeaderRegex) ⇒ <code>RegExp</code>
-    * [.monthHeader([level])](#Morebits.date+monthHeader) ⇒ <code>string</code>
+    * _instance_
+        * [.isValid()](#Morebits.date+isValid) ⇒ <code>boolean</code>
+        * [.isBefore(date)](#Morebits.date+isBefore) ⇒ <code>boolean</code>
+        * [.isAfter(date)](#Morebits.date+isAfter) ⇒ <code>boolean</code>
+        * [.getUTCMonthName()](#Morebits.date+getUTCMonthName) ⇒ <code>string</code>
+        * [.getUTCMonthNameAbbrev()](#Morebits.date+getUTCMonthNameAbbrev) ⇒ <code>string</code>
+        * [.getMonthName()](#Morebits.date+getMonthName) ⇒ <code>string</code>
+        * [.getMonthNameAbbrev()](#Morebits.date+getMonthNameAbbrev) ⇒ <code>string</code>
+        * [.getUTCDayName()](#Morebits.date+getUTCDayName) ⇒ <code>string</code>
+        * [.getUTCDayNameAbbrev()](#Morebits.date+getUTCDayNameAbbrev) ⇒ <code>string</code>
+        * [.getDayName()](#Morebits.date+getDayName) ⇒ <code>string</code>
+        * [.getDayNameAbbrev()](#Morebits.date+getDayNameAbbrev) ⇒ <code>string</code>
+        * [.add(number, unit)](#Morebits.date+add) ⇒ [<code>date</code>](#Morebits.date)
+        * [.subtract(number, unit)](#Morebits.date+subtract) ⇒ [<code>date</code>](#Morebits.date)
+        * [.format(formatstr, [zone])](#Morebits.date+format) ⇒ <code>string</code>
+        * [.calendar([zone])](#Morebits.date+calendar) ⇒ <code>string</code>
+        * [.monthHeaderRegex()](#Morebits.date+monthHeaderRegex) ⇒ <code>RegExp</code>
+        * [.monthHeader([level])](#Morebits.date+monthHeader) ⇒ <code>string</code>
+    * _static_
+        * [.unitMap](#Morebits.date.unitMap) : <code>object.&lt;string, string&gt;</code>
 
 <a name="new_Morebits.date_new"></a>
 
 #### new Morebits.date()
-Create a date object with enhanced processing capabilities, a la [moment.js](https://momentjs.com/). MediaWiki timestamp format is also
+Create a date object with enhanced processing capabilities, a la
+[moment.js](https://momentjs.com/). MediaWiki timestamp format is also
 acceptable, in addition to everything that JS Date() accepts.
 
 <a name="Morebits.date+isValid"></a>
@@ -944,7 +956,7 @@ This is done in-place. The modified date object is also returned, allowing chain
 <a name="Morebits.date+format"></a>
 
 #### date.format(formatstr, [zone]) ⇒ <code>string</code>
-Formats the date into a string per the given format string.
+Format the date into a string per the given format string.
 Replacement syntax is a subset of that in moment.js:
 
 | Syntax | Output |
@@ -1040,6 +1052,13 @@ with no wikitext markers (==).</p>
     </tr>  </tbody>
 </table>
 
+<a name="Morebits.date.unitMap"></a>
+
+#### date.unitMap : <code>object.&lt;string, string&gt;</code>
+Map units with getter/setter function names, for `add` and `subtract`
+methods.
+
+**Kind**: static property of [<code>date</code>](#Morebits.date)  
 <a name="Morebits.userspaceLogger"></a>
 
 ### Morebits.userspaceLogger
@@ -1121,10 +1140,10 @@ Log the entry.
     * _static_
         * [.init(root)](#Morebits.status.init)
         * [.onError(handler)](#Morebits.status.onError)
-        * [.status(text, stats)](#Morebits.status.status) ⇒ [<code>status</code>](#Morebits.status)
-        * [.info(text, stats)](#Morebits.status.info) ⇒ [<code>status</code>](#Morebits.status)
-        * [.warn(text, stats)](#Morebits.status.warn) ⇒ [<code>status</code>](#Morebits.status)
-        * [.error(text, stats)](#Morebits.status.error) ⇒ [<code>status</code>](#Morebits.status)
+        * [.status(text, status)](#Morebits.status.status) ⇒ [<code>status</code>](#Morebits.status)
+        * [.info(text, status)](#Morebits.status.info) ⇒ [<code>status</code>](#Morebits.status)
+        * [.warn(text, status)](#Morebits.status.warn) ⇒ [<code>status</code>](#Morebits.status)
+        * [.error(text, status)](#Morebits.status.error) ⇒ [<code>status</code>](#Morebits.status)
         * [.actionCompleted(text)](#Morebits.status.actionCompleted)
         * [.printUserText(comments, message)](#Morebits.status.printUserText)
 
@@ -1269,7 +1288,7 @@ Specify an area for status message elements to be added to.
 
 <a name="Morebits.status.status"></a>
 
-#### status.status(text, stats) ⇒ [<code>status</code>](#Morebits.status)
+#### status.status(text, status) ⇒ [<code>status</code>](#Morebits.status)
 **Kind**: static method of [<code>status</code>](#Morebits.status)  
 **Returns**: [<code>status</code>](#Morebits.status) - - `status`-type (blue)  
 <table>
@@ -1283,14 +1302,14 @@ Specify an area for status message elements to be added to.
     <td>text</td><td><code>string</code></td><td><p>Before colon</p>
 </td>
     </tr><tr>
-    <td>stats</td><td><code>string</code></td><td><p>After colon</p>
+    <td>status</td><td><code>string</code></td><td><p>After colon</p>
 </td>
     </tr>  </tbody>
 </table>
 
 <a name="Morebits.status.info"></a>
 
-#### status.info(text, stats) ⇒ [<code>status</code>](#Morebits.status)
+#### status.info(text, status) ⇒ [<code>status</code>](#Morebits.status)
 **Kind**: static method of [<code>status</code>](#Morebits.status)  
 **Returns**: [<code>status</code>](#Morebits.status) - - `info`-type (green)  
 <table>
@@ -1304,14 +1323,14 @@ Specify an area for status message elements to be added to.
     <td>text</td><td><code>string</code></td><td><p>Before colon</p>
 </td>
     </tr><tr>
-    <td>stats</td><td><code>string</code></td><td><p>After colon</p>
+    <td>status</td><td><code>string</code></td><td><p>After colon</p>
 </td>
     </tr>  </tbody>
 </table>
 
 <a name="Morebits.status.warn"></a>
 
-#### status.warn(text, stats) ⇒ [<code>status</code>](#Morebits.status)
+#### status.warn(text, status) ⇒ [<code>status</code>](#Morebits.status)
 **Kind**: static method of [<code>status</code>](#Morebits.status)  
 **Returns**: [<code>status</code>](#Morebits.status) - - `warn`-type (red)  
 <table>
@@ -1325,14 +1344,14 @@ Specify an area for status message elements to be added to.
     <td>text</td><td><code>string</code></td><td><p>Before colon</p>
 </td>
     </tr><tr>
-    <td>stats</td><td><code>string</code></td><td><p>After colon</p>
+    <td>status</td><td><code>string</code></td><td><p>After colon</p>
 </td>
     </tr>  </tbody>
 </table>
 
 <a name="Morebits.status.error"></a>
 
-#### status.error(text, stats) ⇒ [<code>status</code>](#Morebits.status)
+#### status.error(text, status) ⇒ [<code>status</code>](#Morebits.status)
 **Kind**: static method of [<code>status</code>](#Morebits.status)  
 **Returns**: [<code>status</code>](#Morebits.status) - - `error`-type (bold red)  
 <table>
@@ -1346,7 +1365,7 @@ Specify an area for status message elements to be added to.
     <td>text</td><td><code>string</code></td><td><p>Before colon</p>
 </td>
     </tr><tr>
-    <td>stats</td><td><code>string</code></td><td><p>After colon</p>
+    <td>status</td><td><code>string</code></td><td><p>After colon</p>
 </td>
     </tr>  </tbody>
 </table>
@@ -1420,8 +1439,9 @@ visible when worker is complete? See note below.
 
 `run(worker, postFinish)`: Runs the callback `worker` for each page in the
 list.  The callback must call `workerSuccess` when succeeding, or
-`workerFailure` when failing.  If using [api](#Morebits.wiki.api) or [page](#Morebits.wiki.page), this is easily done by passing these two functions as
-parameters to the methods on those objects: for instance,
+`workerFailure` when failing.  If using [api](#Morebits.wiki.api) or
+[page](#Morebits.wiki.page), this is easily done by passing these two
+functions as parameters to the methods on those objects: for instance,
 `page.save(batchOp.workerSuccess, batchOp.workerFailure)`.  Make sure the
 methods are called directly if special success/failure cases arise.  If you
 omit to call these methods, the batch operation will stall after the first
@@ -1863,6 +1883,12 @@ there will only be one `Morebits.simpleWindow` open, so this shouldn't matter.
     </tr>  </tbody>
 </table>
 
+<a name="Morebits.userIsSysop"></a>
+
+### Morebits.userIsSysop : <code>boolean</code>
+Hardcodes whether the user is a sysop, used a lot.
+
+**Kind**: static property of [<code>Morebits</code>](#Morebits)  
 <a name="Morebits.pageNameNorm"></a>
 
 ### Morebits.pageNameNorm : <code>string</code>
@@ -1870,6 +1896,92 @@ Stores a normalized (underscores converted to spaces) version of the
 `wgPageName` variable.
 
 **Kind**: static property of [<code>Morebits</code>](#Morebits)  
+<a name="Morebits.ip"></a>
+
+### Morebits.ip : <code>object</code>
+Utilities to help process IP addresses.
+
+**Kind**: static namespace of [<code>Morebits</code>](#Morebits)  
+
+* [.ip](#Morebits.ip) : <code>object</code>
+    * [.sanitizeIPv6(address)](#Morebits.ip.sanitizeIPv6) ⇒ <code>string</code>
+    * [.isRange(ip)](#Morebits.ip.isRange) ⇒ <code>boolean</code>
+    * [.validCIDR()](#Morebits.ip.validCIDR) ⇒ <code>boolean</code>
+    * [.get64(ipv6)](#Morebits.ip.get64) ⇒ <code>boolean</code> \| <code>string</code>
+
+<a name="Morebits.ip.sanitizeIPv6"></a>
+
+#### ip.sanitizeIPv6(address) ⇒ <code>string</code>
+Converts an IPv6 address to the canonical form stored and used by MediaWiki.
+JavaScript translation of the [`IP::sanitizeIP()`](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/8eb6ac3e84ea3312d391ca96c12c49e3ad0753bb/includes/utils/IP.php#131)
+function from the IPUtils library.  Adddresses are verbose, uppercase,
+normalized, and expanded to 8 words.
+
+**Kind**: static method of [<code>ip</code>](#Morebits.ip)  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>address</td><td><code>string</code></td><td><p>The IPv6 address, with or without CIDR.</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+<a name="Morebits.ip.isRange"></a>
+
+#### ip.isRange(ip) ⇒ <code>boolean</code>
+Determine if the given IP address is a range.  Just conjoins
+`mw.util.isIPAddress` with and without the `allowBlock` option.
+
+**Kind**: static method of [<code>ip</code>](#Morebits.ip)  
+**Returns**: <code>boolean</code> - - True if given a valid IP address range, false otherwise.  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>ip</td><td><code>string</code></td>
+    </tr>  </tbody>
+</table>
+
+<a name="Morebits.ip.validCIDR"></a>
+
+#### ip.validCIDR() ⇒ <code>boolean</code>
+Check that an IP range is within the CIDR limits.  Most likely to be useful
+in conjunction with `wgRelevantUserName`.  CIDR limits are harcoded as /16
+for IPv4 and /32 for IPv6.
+
+**Kind**: static method of [<code>ip</code>](#Morebits.ip)  
+**Returns**: <code>boolean</code> - - True for valid ranges within the CIDR limits,
+otherwise false (ranges outside the limit, single IPs, non-IPs).  
+<a name="Morebits.ip.get64"></a>
+
+#### ip.get64(ipv6) ⇒ <code>boolean</code> \| <code>string</code>
+Get the /64 subnet for an IPv6 address.
+
+**Kind**: static method of [<code>ip</code>](#Morebits.ip)  
+**Returns**: <code>boolean</code> \| <code>string</code> - - False if not IPv6 or bigger than a 64,
+otherwise the (sanitized) /64 address.  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>ipv6</td><td><code>string</code></td><td><p>The IPv6 address, with or without a subnet.</p>
+</td>
+    </tr>  </tbody>
+</table>
+
 <a name="Morebits.string"></a>
 
 ### Morebits.string : <code>object</code>
@@ -2184,7 +2296,8 @@ focus and a key is pressed.
 <a name="Morebits.wiki"></a>
 
 ### Morebits.wiki : <code>object</code>
-Various objects for wiki editing and API access, including [api](#Morebits.wiki.api) and [page](#Morebits.wiki.page).
+Various objects for wiki editing and API access, including
+[api](#Morebits.wiki.api) and [page](#Morebits.wiki.page).
 
 **Kind**: static namespace of [<code>Morebits</code>](#Morebits)  
 
@@ -2196,7 +2309,6 @@ Various objects for wiki editing and API access, including [api](#Morebits.wiki.
             * [.setStatusElement(statusElement)](#Morebits.wiki.api+setStatusElement)
             * [.post(callerAjaxParameters)](#Morebits.wiki.api+post) ⇒ <code>promise</code>
         * _static_
-            * [.morebitsWikiApiUserAgent](#Morebits.wiki.api.morebitsWikiApiUserAgent) : <code>string</code>
             * [.morebitsWikiChangeTag](#Morebits.wiki.api.morebitsWikiChangeTag) : <code>string</code>
             * [.setApiUserAgent([ua])](#Morebits.wiki.api.setApiUserAgent)
             * [.getToken()](#Morebits.wiki.api.getToken) ⇒ <code>string</code>
@@ -2290,7 +2402,6 @@ Various objects for wiki editing and API access, including [api](#Morebits.wiki.
         * [.setStatusElement(statusElement)](#Morebits.wiki.api+setStatusElement)
         * [.post(callerAjaxParameters)](#Morebits.wiki.api+post) ⇒ <code>promise</code>
     * _static_
-        * [.morebitsWikiApiUserAgent](#Morebits.wiki.api.morebitsWikiApiUserAgent) : <code>string</code>
         * [.morebitsWikiChangeTag](#Morebits.wiki.api.morebitsWikiChangeTag) : <code>string</code>
         * [.setApiUserAgent([ua])](#Morebits.wiki.api.setApiUserAgent)
         * [.getToken()](#Morebits.wiki.api.getToken) ⇒ <code>string</code>
@@ -2390,37 +2501,34 @@ really want to give jQuery some extra parameters.</p>
     </tr>  </tbody>
 </table>
 
-<a name="Morebits.wiki.api.morebitsWikiApiUserAgent"></a>
-
-##### api.morebitsWikiApiUserAgent : <code>string</code>
-Custom user agent header, used by WMF for server-side logging.  Set via
-[setApiUserAgent](#Morebits.wiki.api.setApiUserAgent).
-
-**Kind**: static property of [<code>api</code>](#Morebits.wiki.api)  
-**See**: [https://lists.wikimedia.org/pipermail/mediawiki-api-announce/2014-November/000075.html](https://lists.wikimedia.org/pipermail/mediawiki-api-announce/2014-November/000075.html)
-for original announcement.  
 <a name="Morebits.wiki.api.morebitsWikiChangeTag"></a>
 
 ##### api.morebitsWikiChangeTag : <code>string</code>
 Change/revision tag applied to Morebits actions when no other tags are specified.
-Defaults to unused per [consensus](https://en.wikipedia.org/w/index.php?oldid=970618849#Adding_tags_to_Twinkle_edits_and_actions).
+Unused by default per [EnWiki consensus](https://en.wikipedia.org/w/index.php?oldid=970618849#Adding_tags_to_Twinkle_edits_and_actions).
 
 **Kind**: static constant of [<code>api</code>](#Morebits.wiki.api)  
 <a name="Morebits.wiki.api.setApiUserAgent"></a>
 
 ##### api.setApiUserAgent([ua])
-Sets the custom user agent header.
+Set the custom user agent header, which is used for server-side logging.
+Note that doing so will set the useragent for every `Morebits.wiki.api`
+process performed thereafter.
 
 **Kind**: static method of [<code>api</code>](#Morebits.wiki.api)  
+**See**: [https://lists.wikimedia.org/pipermail/mediawiki-api-announce/2014-November/000075.html](https://lists.wikimedia.org/pipermail/mediawiki-api-announce/2014-November/000075.html)
+for original announcement.  
 <table>
   <thead>
     <tr>
-      <th>Param</th><th>Type</th><th>Description</th>
+      <th>Param</th><th>Type</th><th>Default</th><th>Description</th>
     </tr>
   </thead>
   <tbody>
 <tr>
-    <td>[ua]</td><td><code>string</code></td><td><p>User agent.</p>
+    <td>[ua]</td><td><code>string</code></td><td><code>&quot;morebits.js ([[w:WT:TW]])&quot;</code></td><td><p>User agent.  The default
+value of <code>morebits.js ([[w:WT:TW]])</code> will be appended to any provided
+value.</p>
 </td>
     </tr>  </tbody>
 </table>
@@ -3389,7 +3497,8 @@ Doesn't inherently rely on loading the page in question; simply
 passing a `pageid` to the API is sufficient, so in those cases just
 using [api](#Morebits.wiki.api) is probably preferable.
 
-Will first check if the page is queued via [fnProcessTriageList](Morebits.wiki.page~fnProcessTriageList).
+Will first check if the page is queued via
+[fnProcessTriageList](Morebits.wiki.page~fnProcessTriageList).
 
 No error handling since we don't actually care about the errors.
 
@@ -3514,8 +3623,9 @@ Currently used for `append`, `prepend`, `newSection`, `move`,
 <a name="Morebits.wiki.page..fnNeedTokenInfoQuery"></a>
 
 ##### page~fnNeedTokenInfoQuery(action) ⇒ <code>object</code>
-When functions can't use [fnCanUseMwUserToken](#Morebits.wiki.page..fnCanUseMwUserToken) or
-require checking protection or watched status, maintain the query
+When functions can't use
+[fnCanUseMwUserToken](#Morebits.wiki.page..fnCanUseMwUserToken)
+or require checking protection or watched status, maintain the query
 in one place. Used for [delete](#Morebits.wiki.page+deletePage),
 [undelete](#Morebits.wiki.page+undeletePage),
 {@link* Morebits.wiki.page#protect|protect},
@@ -3543,7 +3653,7 @@ and [move](#Morebits.wiki.page+move)
 
 ##### page~fnPreflightChecks(action, onFailure) ⇒ <code>boolean</code>
 Common checks for action methods. Used for move, undelete, delete,
-protect, stabilize
+protect, stabilize.
 
 **Kind**: inner method of [<code>page</code>](#Morebits.wiki.page)  
 <table>
@@ -3945,12 +4055,6 @@ parameter and we need to remove the trailing <code>}}</code>.</p>
     </tr>  </tbody>
 </table>
 
-<a name="Morebits.userIsSysop"></a>
-
-### Morebits.userIsSysop : <code>boolean</code>
-Hardcodes whether the user is a sysop, used a lot.
-
-**Kind**: static constant of [<code>Morebits</code>](#Morebits)  
 <a name="Morebits.userIsInGroup"></a>
 
 ### Morebits.userIsInGroup(group) ⇒ <code>boolean</code>
@@ -3972,11 +4076,10 @@ Simple helper function to see what groups a user might belong.
 
 <a name="Morebits.sanitizeIPv6"></a>
 
-### Morebits.sanitizeIPv6(address) ⇒ <code>string</code>
-Converts an IPv6 address to the canonical form stored and used by MediaWiki.
-JavaScript translation of the [`IP::sanitizeIP()`](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/8eb6ac3e84ea3312d391ca96c12c49e3ad0753bb/includes/utils/IP.php#131)
-function from the IPUtils library.  Adddresses are verbose, uppercase,
-normalized, and expanded to 8 words.
+### <del>Morebits.sanitizeIPv6(address) ⇒ <code>string</code></del>
+***Deprecated***
+
+Deprecated as of February 2021, use [sanitizeIPv6](#Morebits.ip.sanitizeIPv6).
 
 **Kind**: static method of [<code>Morebits</code>](#Morebits)  
 <table>
@@ -3997,7 +4100,7 @@ normalized, and expanded to 8 words.
 ### Morebits.isPageRedirect() ⇒ <code>boolean</code>
 Determines whether the current page is a redirect or soft redirect. Fails
 to detect soft redirects on edit, history, etc. pages.  Will attempt to
-detect Module:RfD, with the same failure points.
+detect [[Module:Redirect for discussion]], with the same failure points.
 
 **Kind**: static method of [<code>Morebits</code>](#Morebits)  
 <a name="Morebits.pageNameRegex"></a>
@@ -4100,4 +4203,4 @@ with checkboxes inside a sortable table, so let's build our own.
     </tr>  </tbody>
 </table>
 
-**documentation generated on Fri Jan 22 2021**
+**documentation generated on Sun Feb 14 2021**
